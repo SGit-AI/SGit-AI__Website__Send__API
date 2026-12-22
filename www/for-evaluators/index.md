@@ -2,7 +2,7 @@
 
 > The trust boundaries, what leaves the browser and what never does, the supply chain of this release and how to verify the live host yourself.
 
-*Source: <https://api.send.sgit.ai/for-evaluators/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/for-evaluators/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -35,12 +35,12 @@ The **access token** says who may upload. The **decryption key** says who may re
 
 ```
 curl -s https://api.send.sgit.ai/releases.json | python3 -m json.tool
-curl -s https://api.send.sgit.ai/v0.1.1/manifest.json > manifest.json
+curl -s https://api.send.sgit.ai/v0.1.2/manifest.json > manifest.json
 python3 - <<'PY'
 import hashlib, json, urllib.request
 m = json.load(open('manifest.json'))
 for f, e in m['entries'].items():
-    b = urllib.request.urlopen(f"https://api.send.sgit.ai/v0.1.1/{f}").read()
+    b = urllib.request.urlopen(f"https://api.send.sgit.ai/v0.1.2/{f}").read()
     print('ok ' if hashlib.sha256(b).hexdigest() == e['sha256'] else 'BAD', f)
 PY
 ```
@@ -49,6 +49,7 @@ That is the same check `tools/live_check.py` runs at the end of every deploy. Un
 
 ## What this does not prove
 
+- **The sealed secret (`send/send-secret.js`, new in v0.1.2) has not been reviewed for security.** Its tests show that it does what [its design](/docs/contracts/#secret) says, not that the design is safe. Do not use it for a real secret.
 - **Interoperability with the live send.sgraph.ai** is asserted from the published contracts and the in-memory server, not from a run against the production host. [The reality file](/about/reality/) marks it proposed until a round trip is recorded.
 - **The keyring is plaintext at rest** in the browser's storage, and the page that uses it says so. The passkey-unlocked design at [secrets.sgit.ai](https://secrets.sgit.ai) is the stronger home.
 - **A friendly token is guessable offline** by anyone holding the ciphertext: 1,024,000,000 possibilities and a 600,000-round derivation per guess. It is for links that expire.

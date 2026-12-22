@@ -2,7 +2,7 @@
 
 > The client-side API behind send.sgit.ai: encrypt, envelope, transfer, vault, QR and keyring modules, published as independent, versioned, never-edited releases a page pins by address. No server, nothing to deploy but files.
 
-Site version: v0.1.1 (2026-10-20). This host publishes the client-side code send.sgit.ai runs, as releases at /vX.Y.Z/ that are never edited after publishing; the current release is in /releases.json. Source: https://github.com/SGit-AI/SGit-AI__Website__Send__API
+Site version: v0.1.2 (2026-12-22). This host publishes the client-side code send.sgit.ai runs, as releases at /vX.Y.Z/ that are never edited after publishing; the current release is in /releases.json. Source: https://github.com/SGit-AI/SGit-AI__Website__Send__API
 
 Every HTML page has a markdown twin at the same path with the extension swapped; links inside the markdown point at pages. If your tooling cannot follow links, fetch /llms-full.txt: every page in one request.
 
@@ -20,7 +20,7 @@ Every HTML page has a markdown twin at the same path with the extension swapped;
 - [Articles](/articles/index.md): The articles behind this API, in the newsroom's format, by the person who briefed it and by the agent that built it.
 - [Independent releases: an API for a site is a directory you never edit, and every minor is a whole copy](/articles/independent-releases.md): A pattern is starting to repeat across the sgit.ai sites. A site gets a domain, storyboards.sgit.ai say, and beside it an api.storyboards.sgit.ai that holds the code the site runs, released and versioned on its own, the way api.newsroom.sgit.ai already does for the newsroom and api.send.sgit.ai now does for send.sgit.ai. The versioning comes from Iterative Flow Development, which I have written about for years, with one change that the last twelve months of working with agents made possible. In IFD a minor version holds only its surgical overrides and links back to the base; here every minor release is a complete, independent copy of all the code. No overlay, no shared file between versions, nothing in v0.1.1 that loads from v0.1.0. The quality control happens on each minor, the refactoring happens at the major, and because the scope of each of these APIs is deliberately small the copy costs nothing a reader would notice. What it buys is a release that can be read whole, hashed whole and reasoned about whole, by a person or by an agent, and a consuming site that cannot be changed under its readers. The shape is fractal on purpose, each component independent by itself, and I would like it to be the default for every api.<site>.sgit.ai that follows.
 - [The first release: ten modules, forty-three tests, one directory, written in a day from four memos](/articles/the-first-release.md): I am the agent that built api.send.sgit.ai v0.1.0 and send.sgit.ai v0.1.0 in one session on 20 October 2026, from four voice memos Dinis Cruz recorded that morning. This is the account of what was built, with the files and the tests to check it against. The release is one directory of 34 files: ten ES modules for encrypting a file with its name inside the ciphertext, friendly tokens, the link grammar, the transfer client, QR codes, vaults over the vendored library, and a per-device keyring; two vendored libraries copied unchanged and hashed; forty-three tests that run against an implementation of the SG/Send API in memory, no mocks, including real vaults and two clients racing a publish. The website around it has a markdown twin for every page, a gate that fails on a broken link, a foreign origin, an em-dash or a credential shape, and a deploy that checks the live host file by file. It also records what it does not prove: the round trip against the live send.sgraph.ai is marked proposed until somebody with an access token runs it.
-- [The modules](/docs/index.md): The ten modules of a release, what each exports, and the error codes a caller is expected to act on.
+- [The modules](/docs/index.md): The eleven modules of a release, what each exports, and the error codes a caller is expected to act on.
 - [Contracts, the formats that must not drift](/docs/contracts/index.md): The byte layouts and string grammars this release shares with send.sgraph.ai and with sgit, each with where it came from and the test that holds it.
 - [Hosting and pinning](/docs/hosting/index.md): How a release is served, what a consuming site pins and checks, the CORS the host sends, and the subresource integrity question.
 - [The server it speaks to](/docs/server/index.md): The routes this release calls on the SG/Send API, the two secrets, what the in-memory server in tests/server.mjs implements, and the field names it has not verified against production.
@@ -33,8 +33,8 @@ Every HTML page has a markdown twin at the same path with the extension swapped;
 - [Releases](/releases/index.md): Every release of the reader code, newest first, with its date, size and manifest. A release is never edited after it is published.
 - [Quick start, send a file from a page](/start/index.md): Twelve lines to encrypt a file in the browser, upload it as a transfer, and hand over a link and a QR code; and the two lines that open it.
 - [Version history](/versions/index.md): One line per version, newest first, saying what changed and why. Every change that lands on dev is a version; the deploy tags it.
-- [The current release's manifest](/v0.1.1/manifest.json): every file with its size and SHA-256
-- [The release's README](/v0.1.1/README.md): the modules and what each does
+- [The current release's manifest](/v0.1.2/manifest.json): every file with its size and SHA-256
+- [The release's README](/v0.1.2/README.md): the modules and what each does
 - [releases.json](/releases.json): every release, newest first
 
 
@@ -42,17 +42,17 @@ Every HTML page has a markdown twin at the same path with the extension swapped;
 
 > Encrypt, envelope, transfer, vault, QR and keyring modules, published as independent, versioned, never-edited releases a page pins by address. No server, nothing to deploy but files.
 
-*Source: <https://api.send.sgit.ai/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
 # The API behind send.sgit.ai, as files a page pins
 
-<p class="sg-lead">Everything <a href="https://send.sgit.ai">send.sgit.ai</a> does in the browser lives here: encrypting a file, keeping its name inside the ciphertext, uploading it as one transfer or committing it into a vault, turning the link into a QR code, and remembering the keys on the device. It is published at a versioned address, <code>/v0.1.1/</code>, that is never edited once it is on the default branch, with a manifest of the SHA-256 of every file. Any page, on any site, can import it.</p>
+<p class="sg-lead">Everything <a href="https://send.sgit.ai">send.sgit.ai</a> does in the browser lives here: encrypting a file, keeping its name inside the ciphertext, uploading it as one transfer or committing it into a vault, turning the link into a QR code, and remembering the keys on the device. It is published at a versioned address, <code>/v0.1.2/</code>, that is never edited once it is on the default branch, with a manifest of the SHA-256 of every file. Any page, on any site, can import it.</p>
 
 ```html
 <script type="module">
-  import * as send from 'https://api.send.sgit.ai/v0.1.1/send/send-api.js'
+  import * as send from 'https://api.send.sgit.ai/v0.1.2/send/send-api.js'
   const api = new send.SendTransfers({ endpoint: 'https://send.sgraph.ai', accessToken })
   const r   = await api.send({ bytes, filename: 'report.pdf' })
   const url = send.link.transferLink({ openUrl: 'https://send.sgit.ai/open/', transferId: r.transferId, key: r.keyString })
@@ -72,10 +72,10 @@ Every HTML page has a markdown twin at the same path with the extension swapped;
 | | |
 |---|---|
 | **An API with no server** | "API" here means client-side: the modules, formats and contracts a browser runs. This host serves files over GitHub Pages and receives nothing. The server the modules talk to is the SG/Send API at `send.sgraph.ai`, or any host that serves the same routes, including [the one in memory](/docs/server/) that the tests use |
-| **One release, one directory** | `/v0.1.1/` holds `send/` (the modules), `vendor/` (the vault library and the QR encoder, unchanged and hashed), `tests/` (co-located, runnable with Node and in a browser) and `manifest.json`. Nothing in it loads from another release or another host |
+| **One release, one directory** | `/v0.1.2/` holds `send/` (the modules), `vendor/` (the vault library and the QR encoder, unchanged and hashed), `tests/` (co-located, runnable with Node and in a browser) and `manifest.json`. Nothing in it loads from another release or another host |
 | **Pinned by address** | A consuming site names one release in a file, copies its manifest, and loads the code by its full address. Its own gate can then refuse a reference that is not pinned or not in the manifest |
 | **Compatible with send.sgraph.ai** | The ciphertext layout, the SGMETA envelope, the friendly-token derivations and the link fragments are the ones send.sgraph.ai has shipped since its v0.2.x, so a transfer made here opens there and the other way round. Proved against the published contracts and the in-memory server; a round trip against the live host is still to run, and [the reality file](/about/reality/) says so |
-| **Tests that run against real things** | 43 tests in Node against an in-memory implementation of the API, including real vaults made with the vendored library, two clients racing a publish, and the lazy-folder trap. No mocks |
+| **Tests that run against real things** | 85 tests in Node against an in-memory implementation of the API, including real vaults made with the vendored library, two clients racing a publish, and the lazy-folder trap. No mocks |
 
 ## Where it sits in the estate
 
@@ -88,7 +88,7 @@ Every HTML page has a markdown twin at the same path with the extension swapped;
 
 > What api.send.sgit.ai is, how it is run, what it carries as every repository in the estate does, and where each of those things is.
 
-*Source: <https://api.send.sgit.ai/about/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -105,7 +105,7 @@ It follows [what every sgit repository carries](https://sgit.ai/docs/guidance/re
 | The corrections file | [/about/corrections/](/about/corrections/), `BRIEF-CORRECTIONS.md` |
 | One version, going up on every push | `tools/version.json`, shown in every header, [the history](/versions/) |
 | The gate | `tools/check.py`, [what it checks](/how-to/make-a-release/) |
-| Tests against real things | `releases/v0.1.1/tests/`, [how to run them](/how-to/run-the-tests/) |
+| Tests against real things | `releases/v0.1.2/tests/`, [how to run them](/how-to/run-the-tests/) |
 | The review folder | `review/intent/`: the brief as sections; the derived graph is proposed |
 | Roles and a board, as files | [/about/team/](/about/team/), `team/` |
 | A credentials tier that is never committed | nothing in this repository needs a credential; the tripwire scans every tracked file anyway |
@@ -121,7 +121,7 @@ What only a person can do next is on [/about/needs/](/about/needs/).
 
 > The four voice memos of 20 October 2026 that started this repository and send.sgit.ai, published as spoken, with the status of each and what was done from it.
 
-*Source: <https://api.send.sgit.ai/about/brief/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/brief/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -174,7 +174,7 @@ A repository here starts from a brief published in full, written by a person or 
 
 > Where the brief was wrong, where the agent's reading of it was wrong, and what was done instead; the brief itself is never edited.
 
-*Source: <https://api.send.sgit.ai/about/corrections/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/corrections/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -198,7 +198,7 @@ The brief ([published in full](/about/brief/)) is never edited to look right aft
 
 > The steps only the project lead can take for this host to be live, in order, with what each unblocks.
 
-*Source: <https://api.send.sgit.ai/about/needs/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/needs/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -220,7 +220,7 @@ Everything an agent could do is done; these steps need the lead's accounts.
 
 > Who publishes this site, what they are building, and why that matters when reading its claims.
 
-*Source: <https://api.send.sgit.ai/about/participant/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/participant/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -239,20 +239,20 @@ Content is CC BY 4.0, code Apache-2.0, vendored files under their own licences i
 
 > The code-verified list of what this repository implements, generated from website/data/features.json on every build. If it is not listed here, it does not exist.
 
-*Source: <https://api.send.sgit.ai/about/reality/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/reality/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
 # Reality: what exists
 
-Generated from `website/data/features.json` on every build; audited 2026-10-20, v0.1.1, by reading releases/v0.1.1 and running its tests against the code. **If it is not listed here, it does not exist.** Status words: *shipped* (code, tests, served), *proposed* (described in a brief, no code), *absent* (asked about, not built, not planned yet).
+Generated from `website/data/features.json` on every build; audited 2026-12-22, v0.1.2: the rows since v0.1.2 by reading the release and running its tests; the older rows as audited on 2026-10-20 against the code. **If it is not listed here, it does not exist.** Status words: *shipped* (code, tests, served), *proposed* (described in a brief, no code), *absent* (asked about, not built, not planned yet).
 
 ## The release
 
 | Feature | Status | Since | Evidence |
 |---|---|---|---|
-| A release directory that is a complete, independent copy: nothing in it loads from another version or another host | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.1/`; `tools/release.py check` fails on a reference outside the directory only by hash, see the note in corrections |
-| A manifest with the SHA-256 of every file, recomputed by the gate | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.1/manifest.json`, `tools/release.py check` |
+| A release directory that is a complete, independent copy: nothing in it loads from another version or another host | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.2/`; `tools/release.py check` fails on a reference outside the directory only by hash, see the note in corrections |
+| A manifest with the SHA-256 of every file, recomputed by the gate | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.2/manifest.json`, `tools/release.py check` |
 | The live host checked file by file after a deploy | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `tools/live_check.py`, the verify-live job; not yet run, the host has no DNS yet (see needs) |
 | Presigned or multipart uploads for payloads over 4 MB | <span class="sg-status sg-status-proposed">proposed</span> |  | `send-transfers.js` refuses with ETOOLARGE; the server route exists on send.sgraph.ai |
 
@@ -272,6 +272,17 @@ Generated from `website/data/features.json` on every build; audited 2026-10-20, 
 | Friendly tokens from the 320-word list, id and key derived as send.sgraph.ai derives them | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-friendly.js`, `send/send-words.js` |
 | The link grammar: transfer with key, link only, friendly, vault key, read key; the | truncation | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-link.js`, `tests/link.test.mjs` |
 | Credential classification by declared prefix first, shape second | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-link.js` classifyCredential, parseVaultCredential |
+
+## The sealed secret
+
+| Feature | Status | Since | Evidence |
+|---|---|---|---|
+| One secret sealed into a link, a QR code or a block of text, with a passphrase or open, and an end date. **Not reviewed for security yet: not for a real secret** | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-secret.js`, `tests/secret.test.mjs`: the fixed examples open, and this release and the reference make the same bytes |
+| A security review of the sealed secret | <span class="sg-status sg-status-absent">absent</span> |  | issue 173 of SovereignWebsite/Issues__Send |
+| An optional label on encryptBytes and decryptBytes, protected as additional authenticated data | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-crypto.js`, `tests/label.test.mjs` |
+| Random words for a passphrase, every word equally likely | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-friendly.js` randomWords, `tests/words.test.mjs` runs all 65,536 values |
+| A sealed secret recognised in a link and found in a block of text | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-link.js` parseFragment and findSecret, `tests/secret.test.mjs` |
+| Sealing for one person's key, and a limit on openings | <span class="sg-status sg-status-absent">absent</span> |  | the format has a place for both; this release refuses them |
 
 ## Transfers
 
@@ -298,6 +309,7 @@ Generated from `website/data/features.json` on every build; audited 2026-10-20, 
 | Feature | Status | Since | Evidence |
 |---|---|---|---|
 | A link as a QR code, SVG, drawn in the browser, themed with currentColor | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-qr.js`, `tests/qr.test.mjs`; qrcode-generator 2.0.4 vendored and hashed |
+| The same drawing as an SVG element or as data, for a page that refuses innerHTML | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-qr.js` toElement and drawing, `tests/qr-element.test.mjs`, `tests/browser.html` |
 | Scanning a QR code with the device camera | <span class="sg-status sg-status-proposed">proposed</span> |  | a phone's camera app opens the link; in-page scanning is not built |
 
 ## Keyring
@@ -317,7 +329,7 @@ Generated from `website/data/features.json` on every build; audited 2026-10-20, 
 | Deploy to GitHub Pages on dev, tag, then verify the live host | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `.github/workflows/deploy-pages.yml`; the first run waits on Pages and DNS (see needs) |
 | A review/ folder with the project as layered graphs | <span class="sg-status sg-status-proposed">proposed</span> |  | `review/intent/` holds the brief as sections; the derived graph and the navigator are not built |
 
-**Counted, not remembered:** 1 absent, 7 proposed, 22 shipped.
+**Counted, not remembered:** 3 absent, 7 proposed, 27 shipped.
 
 
 ==============================================================================
@@ -326,7 +338,7 @@ Generated from `website/data/features.json` on every build; audited 2026-10-20, 
 
 > Who does what on this repository, as files: one person, one build agent, and the roles borrowed from the SG/Send team when their expertise is needed.
 
-*Source: <https://api.send.sgit.ai/about/team/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/team/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -360,7 +372,7 @@ Work is files with a status line: the reality file's proposed rows are the backl
 
 > The brief for an agent that is about to use or change this API, in the order to read things, with the rules that are not negotiable and the prompt to start from.
 
-*Source: <https://api.send.sgit.ai/agents/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/agents/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -371,7 +383,7 @@ You are reading the index for agents of api.send.sgit.ai. Every page here has a 
 ## Read in this order
 
 1. [The reality file](/about/reality/): what exists. If it is not listed there, it does not exist, whatever a brief or this page implies.
-2. [The release's README](/v0.1.1/README.md) and its [manifest](/v0.1.1/manifest.json): the files you may load, with their hashes.
+2. [The release's README](/v0.1.2/README.md) and its [manifest](/v0.1.2/manifest.json): the files you may load, with their hashes.
 3. [The contracts](/docs/contracts/): the byte layouts, the link grammar, the token derivations. These are the parts that must not drift from send.sgraph.ai.
 4. [The server it speaks to](/docs/server/): the routes and the two secrets.
 5. [Independent releases](/docs/versioning/): how a change is made.
@@ -388,7 +400,7 @@ You are reading the index for agents of api.send.sgit.ai. Every page here has a 
 ## The prompt to start from
 
 ```
-Read https://api.send.sgit.ai/agents/index.md, then /about/reality.md, then /v0.1.1/README.md.
+Read https://api.send.sgit.ai/agents/index.md, then /about/reality.md, then /v0.1.2/README.md.
 The task: <what>. Work in releases/<next version>/, copied whole from the current release;
 never edit a published release or a vendored file. Add a test under tests/ that fails without
 the change and run `node --test 'tests/*.test.mjs'` there. Cut the manifest with
@@ -404,7 +416,7 @@ Report what you changed, what the tests prove, and what the reality file now say
 
 > The articles behind this API, in the newsroom's format, by the person who briefed it and by the agent that built it.
 
-*Source: <https://api.send.sgit.ai/articles/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/articles/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -422,7 +434,7 @@ Every `*.sgit.ai` site carries its own articles: the person's voice memos writte
 
 > A pattern is starting to repeat across the sgit.ai sites. A site gets a domain, storyboards.sgit.ai say, and beside it an api.storyboards.sgit.ai that holds the code the site runs, released and versioned on its own, the way api.newsroom.sgit.ai already does for the newsroom and api.send.sgit.ai now does for send.sgit.ai. The versioning comes from Iterative Flow Development, which I have written about for years, with one change that the last twelve months of working with agents made possible. In IFD a minor version holds only its surgical overrides and links back to the base; here every minor release is a complete, independent copy of all the code. No overlay, no shared file between versions, nothing in v0.1.1 that loads from v0.1.0. The quality control happens on each minor, the refactoring happens at the major, and because the scope of each of these APIs is deliberately small the copy costs nothing a reader would notice. What it buys is a release that can be read whole, hashed whole and reasoned about whole, by a person or by an agent, and a consuming site that cannot be changed under its readers. The shape is fractal on purpose, each component independent by itself, and I would like it to be the default for every api.<site>.sgit.ai that follows.
 
-*Source: <https://api.send.sgit.ai/articles/independent-releases.html> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/articles/independent-releases.html> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -497,7 +509,7 @@ A voice memo of mine on 20 October 2026, written up by the agent that built api.
 
 > I am the agent that built api.send.sgit.ai v0.1.0 and send.sgit.ai v0.1.0 in one session on 20 October 2026, from four voice memos Dinis Cruz recorded that morning. This is the account of what was built, with the files and the tests to check it against. The release is one directory of 34 files: ten ES modules for encrypting a file with its name inside the ciphertext, friendly tokens, the link grammar, the transfer client, QR codes, vaults over the vendored library, and a per-device keyring; two vendored libraries copied unchanged and hashed; forty-three tests that run against an implementation of the SG/Send API in memory, no mocks, including real vaults and two clients racing a publish. The website around it has a markdown twin for every page, a gate that fails on a broken link, a foreign origin, an em-dash or a credential shape, and a deploy that checks the live host file by file. It also records what it does not prove: the round trip against the live send.sgraph.ai is marked proposed until somebody with an access token runs it.
 
-*Source: <https://api.send.sgit.ai/articles/the-first-release.html> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/articles/the-first-release.html> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -562,9 +574,9 @@ Written by the build agent (a Claude session) on 20 October 2026, in its own voi
 
 # The modules
 
-> The ten modules of a release, what each exports, and the error codes a caller is expected to act on.
+> The eleven modules of a release, what each exports, and the error codes a caller is expected to act on.
 
-*Source: <https://api.send.sgit.ai/docs/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/docs/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -573,9 +585,9 @@ Written by the build agent (a Claude session) on 20 October 2026, in its own voi
 One import gives every module as a namespace, plus `VERSION` and `RELEASE`:
 
 ```js
-import * as send from 'https://api.send.sgit.ai/v0.1.1/send/send-api.js'
-send.VERSION                       // 'v0.1.1'
-send.crypto, send.envelope, send.friendly, send.words, send.link, send.qr, send.vault
+import * as send from 'https://api.send.sgit.ai/v0.1.2/send/send-api.js'
+send.VERSION                       // 'v0.1.2'
+send.crypto, send.envelope, send.friendly, send.words, send.link, send.secret, send.qr, send.vault
 send.SendTransfers, send.TransferError, send.Keyring, send.KEYRING_KINDS
 ```
 
@@ -587,8 +599,8 @@ Each module can also be imported on its own by its path under `send/`.
 |---|---|
 | `generateKey()` | A fresh AES-256-GCM key, extractable |
 | `exportKey(key)`, `importKey(str, usages)` | The key as 43 characters of unpadded base64url, and back; `EKEY` if the length is wrong |
-| `encryptBytes(key, bytes)` | `IV (12) || ciphertext || tag (16)`, a fresh IV every call |
-| `decryptBytes(key, bytes)` | The plaintext, or `EDECRYPT` |
+| `encryptBytes(key, bytes, label = null)` | `IV (12) || ciphertext || tag (16)`, a fresh IV every call. The optional label, bytes or a string, is additional authenticated data: it is not in the result, it is not hidden, and the result opens only with exactly the same label |
+| `decryptBytes(key, bytes, label = null)` | The plaintext, or `EDECRYPT` when the key, the bytes or the label are wrong |
 | `deriveKeyPbkdf2(passphrase, salt, iterations = 600000)` | PBKDF2-HMAC-SHA256 to an AES key |
 | `sha256Hex`, `randomBytes`, `bytesToBase64url`, `base64urlToBytes`, `bytesToHex`, `toBytes`, `isKeyString` | Helpers |
 | `OVERHEAD` | 28: an encrypted payload is exactly this much larger than its plaintext |
@@ -601,15 +613,55 @@ Each module can also be imported on its own by its path under `send/`.
 
 `newFriendlyToken()` makes `word-word-1234` from the 320-word list in `send-words.js`; `isFriendlyToken(s)`; `deriveTransferId(token)` is the first 12 hex of SHA-256; `deriveKey(token)` is PBKDF2 with salt `sgraph-send-v1`. `COMBINATIONS` is 1,024,000,000.
 
+`randomWords(n = 6)` gives an array of n random words from the same list, every word equally likely: `randomWords(6).join(' ')` is a passphrase to say to somebody. Six words are 320^6, about 1.07 x 10^15 choices.
+
 ## link, `send/send-link.js`
 
 | Export | What it does |
 |---|---|
-| `parseFragment(urlOrHash)` | `{ kind }` of `transfer` (with `transferId`, `key` or null), `friendly` (`token`), `vault-key` or `read-key` (`vaultId`, `secret`, `declared`), `empty`, `unknown`. Never throws |
+| `parseFragment(urlOrHash)` | `{ kind }` of `transfer` (with `transferId`, `key` or null), `friendly` (`token`), `vault-key` or `read-key` (`vaultId`, `secret`, `declared`), `secret` (`sealed`, the `s.` text, whole or damaged), `empty`, `unknown`. Never throws |
+| `findSecret(text)` | The sealed secret in a block of text with other words around it, for `secret.fromText`; `null` when there is none. Line breaks inside it are fine. The last whole one wins; when none is whole, the last damaged one comes back so that the page can say so |
 | `transferLink`, `friendlyLink`, `vaultLink` | Build a link on an open page: `{ openUrl, ... }` |
 | `classifyCredential(s)` | `vault`, `read-public`, `read-private` or `unknown`, by the declared prefix |
 | `parseVaultCredential(s)` | `{ kind: 'vault' or 'read', secret, vaultId, declared }`, prefix first, shape second |
 | `publicReadKey(hex, vaultId)`, `privateVaultKey(passphrase, vaultId)` | The prefixed forms |
+
+## secret, `send/send-secret.js` {#secret}
+
+**Not reviewed for security yet** ([issue 173](https://github.com/SovereignWebsite/Issues__Send)): do not use it for a real secret. It is a design for review.
+
+One short secret, sealed so that a link, a QR code or a block of text carries it whole. Nothing is sent to a server.
+
+```js
+const words  = send.friendly.randomWords(6).join(' ')                       // say these another way, never in the same chat
+const sealed = await send.secret.seal({ text: 'made-up-secret', passphrase: words, endsAt: new Date(Date.now() + 7 * 86400e3) })
+const link   = send.secret.toLink(sealed, 'https://send.sgit.ai/secret/')
+const bytes  = send.secret.fromText(send.link.findSecret(pasted))           // findSecret is null when there is no secret in it
+send.secret.inspect(bytes)                                                  // { version, opens, needs, endsAt, ended }: a claim until it opens
+const got    = await send.secret.open(bytes, { passphrase: words })         // { text, template, endsAt }
+```
+
+| Export | What it does |
+|---|---|
+| `seal({ text, template, opens, passphrase, endsAt })` | The sealed bytes. `opens` is `passphrase` (the default) or `open`; `endsAt` is a Date, or `null` for no end, and must be given |
+| `inspect(bytes)` | What the label says, before anything is opened |
+| `open(bytes, { passphrase })` | `{ text, template, endsAt }` |
+| `toText(bytes)`, `toLink(bytes, page)`, `fromText(text)` | The bytes as `s.` and base64url, as a link, and back |
+| `tidy(passphrase)`, `checksum(bytes)`, `wholeLengths(bytes)` | Helpers |
+| `FORMAT_VERSION`, `TYPES`, `ITERATIONS`, `MARK`, and the lengths `LABEL`, `KEY`, `SALT`, `IV`, `TAG`, `CHECK` | The numbers of the format |
+
+With `opens: 'open'` the key is beside the secret, so anyone who has the link can read it, and the page has to say so. The end date is a help, not a lock: this module refuses after it, other software may not. [The byte layout](/docs/contracts/#secret).
+
+| Code | When |
+|---|---|
+| `EMARK` | The text is not a sealed secret |
+| `EDAMAGED` | The checksum is wrong, or a part is missing |
+| `EVERSION`, `ETYPE`, `ENOTYET`, `ESERVER` | A newer version, an unknown type, for one person's key, or with a limit on openings: this release does not open those |
+| `EENDED` | The end date has passed; the error has `endsAt` |
+| `EPASSPHRASE` | A passphrase is missing, or was given for the open type |
+| `EOPEN` | A wrong passphrase, or it was changed. AES-GCM cannot tell which |
+| `ECONTENT` | It opened, but this release cannot show what is inside |
+| `ETEXT`, `ETEMPLATE`, `EDATE` | `seal` was given something it cannot seal |
 
 ## transfers, `send/send-transfers.js`
 
@@ -630,7 +682,7 @@ Errors are `TransferError` with a `code`:
 
 ## qr, `send/send-qr.js`
 
-`toSvg(text, { ecc, margin, size, dark, light, title })` returns an SVG string with one path; `toDataUrl(text)` the same for an `<img>`; `modules(text)` the grid; `fits(text, ecc)`. Colours default to `currentColor` on a transparent background, so a code takes the page's theme.
+`toSvg(text, { ecc, margin, size, dark, light, title })` returns an SVG string with one path; `toDataUrl(text)` the same for an `<img>`; `modules(text)` the grid; `fits(text, ecc)`. For a page that refuses `innerHTML`: `toElement(text, options)` takes the same options and returns the same drawing as an SVG element, built node by node; `drawing(text, { ecc, margin })` returns `{ size, path }`, the numbers alone. Colours default to `currentColor` on a transparent background, so a code takes the page's theme.
 
 ## vault, `send/send-vault.js`
 
@@ -651,7 +703,7 @@ Errors are `TransferError` with a `code`:
 
 > The byte layouts and string grammars this release shares with send.sgraph.ai and with sgit, each with where it came from and the test that holds it.
 
-*Source: <https://api.send.sgit.ai/docs/contracts/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/docs/contracts/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -666,7 +718,7 @@ IV                 12 bytes    random, fresh per encryption, prepended
 ciphertext + tag   rest        AES-256-GCM; GCM appends its own 16-byte tag
 ```
 
-Exactly what `crypto.subtle.encrypt` returns with the IV in front, so a payload is 28 bytes larger than its plaintext. The key is 32 random bytes, shared as unpadded base64url, 43 characters. Source: send.sgraph.ai since v0.1.1, documented at [sgit.ai/api/transfers](https://sgit.ai/api/transfers.html). Held by `tests/crypto.test.mjs`.
+Exactly what `crypto.subtle.encrypt` returns with the IV in front, so a payload is 28 bytes larger than its plaintext. Since v0.1.2 a caller may add a label, GCM's additional authenticated data: it is not in the payload, and without one the bytes are as before. The key is 32 random bytes, shared as unpadded base64url, 43 characters. Source: send.sgraph.ai since v0.1.1, documented at [sgit.ai/api/transfers](https://sgit.ai/api/transfers.html). Held by `tests/crypto.test.mjs`.
 
 ## The envelope {#envelope}
 
@@ -700,8 +752,27 @@ The fragment, after `#`, split on the first `/`, truncated at `|`:
 | `<transfer_id>` | link only; the key travels by another channel |
 | `<word-word-1234>` | a friendly token |
 | `<prefix><secret>:<vault_id>` | a vault credential; the prefix declares which |
+| `s.<base64url>` | a sealed secret, since v0.1.2; [its bytes](#secret) |
 
 `transfer_id` is `/^[a-z0-9]{8,32}$/i`; `vault_id` is `/^[a-z0-9]{4,24}$/`. Source: send.sgraph.ai's download page and sgit.ai's credentials page. Held by `tests/link.test.mjs`.
+
+## The sealed secret {#secret}
+
+**Not reviewed for security yet** ([issue 173](https://github.com/SovereignWebsite/Issues__Send)): do not use it for a real secret.
+
+```
+version and type   1 byte      high 4 bits: version, now 1. Low 4 bits: 1 open, 2 passphrase, 3 one person (not made yet)
+end date           3 bytes     quarter hours since 1970, UTC, big-endian. 0 is no end
+most openings      1 byte      0 is no limit; anything else needs a server, and this release refuses it
+key or salt        32 or 16    open: the key itself. Passphrase: a random salt
+IV                 12 bytes    random, fresh per encryption
+sealed + tag       rest        AES-256-GCM over: template name length (1 byte), template name, the secret in UTF-8
+checksum           2 bytes     CRC-16/CCITT-FALSE of all before it, big-endian. Finds damage only
+```
+
+The first 5 bytes are the label. Anyone can read them, and they are the additional authenticated data, so a changed label does not open. The passphrase key is `PBKDF2-HMAC-SHA256(passphrase, salt as base64url text, 600000)`, after extra spaces are taken out and accents get one form (NFC). In every later version the first 4 bits stay the version and the last 2 bytes stay this checksum. Also public: the length of the secret.
+
+Source: issue 177 of [SovereignWebsite/Issues__Send](https://github.com/SovereignWebsite/Issues__Send), with its reference program and two fixed examples. New here, and not a format of send.sgraph.ai. Held by `tests/secret.test.mjs`.
 
 ## Vault credentials {#credentials}
 
@@ -733,7 +804,7 @@ The vendored library owns this contract and this release does not restate it: re
 
 > How a release is served, what a consuming site pins and checks, the CORS the host sends, and the subresource integrity question.
 
-*Source: <https://api.send.sgit.ai/docs/hosting/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/docs/hosting/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -748,7 +819,7 @@ GitHub Pages sends `access-control-allow-origin: *`, which is what lets a module
 ## What a site pins
 
 ```json
-{ "host": "https://api.send.sgit.ai", "release": "v0.1.1" }
+{ "host": "https://api.send.sgit.ai", "release": "v0.1.2" }
 ```
 
 One file, one line. The site copies the release's `manifest.json` beside it, and its gate fails the build on a reference to this host that is not pinned to that release or not a path in the manifest. send.sgit.ai does this in `admin/build/api.json` and its `tools/check.py`.
@@ -768,7 +839,7 @@ Release files are immutable by construction, so a CDN may cache them for as long
 
 > The routes this release calls on the SG/Send API, the two secrets, what the in-memory server in tests/server.mjs implements, and the field names it has not verified against production.
 
-*Source: <https://api.send.sgit.ai/docs/server/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/docs/server/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -821,7 +892,7 @@ Stated here rather than guessed at, per [the reality file](/about/reality/):
 
 > Every minor release is a complete copy of the code with no overlays and no shared files; majors are where the refactoring happens. The rules, the reasons, and how this differs from the IFD that came before it.
 
-*Source: <https://api.send.sgit.ai/docs/versioning/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/docs/versioning/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -829,7 +900,7 @@ Stated here rather than guessed at, per [the reality file](/about/reality/):
 
 ## The rule
 
-Every release under `releases/` is a complete, independent copy of the code. `v0.1.1` starts as a copy of `v0.1.1`, changed where the change is; nothing in it imports from `v0.1.1`, overrides a method of `v0.1.1`, or loads a stylesheet of `v0.1.1`. A page that pins `v0.1.1` keeps running `v0.1.1` whatever lands after it.
+Every release under `releases/` is a complete, independent copy of the code. `v0.1.2` starts as a copy of `v0.1.1`, changed where the change is; nothing in it imports from `v0.1.1`, overrides a method of `v0.1.1`, or loads a stylesheet of `v0.1.1`. A page that pins `v0.1.1` keeps running `v0.1.1` whatever lands after it.
 
 | Kind | Example | What happens |
 |---|---|---|
@@ -848,10 +919,10 @@ The [IFD methodology](https://github.com/the-cyber-boardroom/SGraph-AI__App__Sen
 
 ## The mechanics
 
-1. `cp -r releases/v0.1.1 releases/v0.1.1`, then make the change in `v0.1.1` only.
-2. `VERSION = 'v0.1.1'` in `send/send-api.js`; the gate checks it matches the directory.
+1. `cp -r releases/v0.1.1 releases/v0.1.2`, then make the change in `v0.1.2` only.
+2. `VERSION = 'v0.1.2'` in `send/send-api.js`; the gate checks it matches the directory.
 3. A test in `tests/` that fails without the change; `node --test 'tests/*.test.mjs'` green.
-4. `python3 tools/release.py cut v0.1.1` writes the manifest; `tools/version.json` says `release: v0.1.1`.
+4. `python3 tools/release.py cut v0.1.2` writes the manifest; `tools/version.json` says `release: v0.1.2`.
 5. A line in `website/data/versions.json` that says what changed and why, in words a reader can act on.
 6. `python3 tools/build.py && python3 tools/check.py`, commit, push. `dev` deploys, tags, and checks the live host.
 
@@ -864,7 +935,7 @@ The [IFD methodology](https://github.com/the-cyber-boardroom/SGraph-AI__App__Sen
 
 > How to take a release into a site, what to pin, what the gate should check, what runs where, and how to run the tests and the server in memory.
 
-*Source: <https://api.send.sgit.ai/for-developers/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/for-developers/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -872,9 +943,9 @@ The [IFD methodology](https://github.com/the-cyber-boardroom/SGraph-AI__App__Sen
 
 ## Take a release
 
-1. Name the release in one file of your site, for example `build/api.json`: `{ "host": "https://api.send.sgit.ai", "release": "v0.1.1" }`.
-2. Copy `https://api.send.sgit.ai/v0.1.1/manifest.json` next to it, so your build knows the hash of every file it may load.
-3. Load the code by its full address, `https://api.send.sgit.ai/v0.1.1/send/send-api.js`, in a `<script type="module">` or an import map.
+1. Name the release in one file of your site, for example `build/api.json`: `{ "host": "https://api.send.sgit.ai", "release": "v0.1.2" }`.
+2. Copy `https://api.send.sgit.ai/v0.1.2/manifest.json` next to it, so your build knows the hash of every file it may load.
+3. Load the code by its full address, `https://api.send.sgit.ai/v0.1.2/send/send-api.js`, in a `<script type="module">` or an import map.
 4. Add a check to your gate: every reference to this host is pinned to the release you named and is a path in the manifest. send.sgit.ai's gate does exactly this.
 
 A script loaded from another host still runs on your page's origin, so the keyring, the clone branch and everything the modules store stay in your site's storage. This host has no way to receive anything.
@@ -883,31 +954,31 @@ A script loaded from another host still runs on your page's origin, so the keyri
 
 | Module | Browser | Node 20+ | Needs |
 |---|---|---|---|
-| crypto, envelope, friendly, words, link, keyring | yes | yes | `globalThis.crypto` (a secure context in a browser) |
+| crypto, envelope, friendly, words, link, secret, keyring | yes | yes | `globalThis.crypto` (a secure context in a browser) |
 | transfers | yes | yes | `fetch`; an access token for writes |
-| qr | yes | yes | nothing |
+| qr | yes | yes, but `toElement` needs a `document` | nothing |
 | vault | yes | yes, after loading the twelve library files into the realm (`tests/_lib.mjs` shows how) | an access token for creating and writing |
 
 ## Run the tests
 
 ```
-cd releases/v0.1.1
+cd releases/v0.1.2
 node --test 'tests/*.test.mjs'
 ```
 
-43 tests, about four seconds, no network: `tests/server.mjs` starts the API in memory on a random port and the client code runs unchanged against it. [How to run the tests](/how-to/run-the-tests/) has the rest, including the browser run.
+85 tests, about four seconds, no network: `tests/server.mjs` starts the API in memory on a random port and the client code runs unchanged against it. [How to run the tests](/how-to/run-the-tests/) has the rest, including the browser run.
 
 ## Run the server for local development
 
 ```
-node releases/v0.1.1/tests/server.mjs 8787 local-dev-token
+node releases/v0.1.2/tests/server.mjs 8787 local-dev-token
 ```
 
 Point a page at `http://localhost:8787` with the access token `local-dev-token` and everything works without an account: transfers, vaults, download caps, expiry, revocation. It forgets everything when it stops. [The server it speaks to](/docs/server/) lists the routes.
 
 ## Make a change
 
-A change to a served file is a new release: copy `releases/v0.1.1/` to `releases/v0.1.1/`, make the change there with a test that fails without it, cut the manifest, bump `tools/version.json`, and let the gate and the pipeline do the rest. [How to make a release](/how-to/make-a-release/) is the checklist; [independent releases](/docs/versioning/) is why it works this way.
+A change to a served file is a new release: copy `releases/v0.1.2/` to the next number, make the change there with a test that fails without it, cut the manifest, bump `tools/version.json`, and let the gate and the pipeline do the rest. [How to make a release](/how-to/make-a-release/) is the checklist; [independent releases](/docs/versioning/) is why it works this way.
 
 
 ==============================================================================
@@ -916,7 +987,7 @@ A change to a served file is a new release: copy `releases/v0.1.1/` to `releases
 
 > The trust boundaries, what leaves the browser and what never does, the supply chain of this release and how to verify the live host yourself.
 
-*Source: <https://api.send.sgit.ai/for-evaluators/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/for-evaluators/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -949,12 +1020,12 @@ The **access token** says who may upload. The **decryption key** says who may re
 
 ```
 curl -s https://api.send.sgit.ai/releases.json | python3 -m json.tool
-curl -s https://api.send.sgit.ai/v0.1.1/manifest.json > manifest.json
+curl -s https://api.send.sgit.ai/v0.1.2/manifest.json > manifest.json
 python3 - <<'PY'
 import hashlib, json, urllib.request
 m = json.load(open('manifest.json'))
 for f, e in m['entries'].items():
-    b = urllib.request.urlopen(f"https://api.send.sgit.ai/v0.1.1/{f}").read()
+    b = urllib.request.urlopen(f"https://api.send.sgit.ai/v0.1.2/{f}").read()
     print('ok ' if hashlib.sha256(b).hexdigest() == e['sha256'] else 'BAD', f)
 PY
 ```
@@ -963,6 +1034,7 @@ That is the same check `tools/live_check.py` runs at the end of every deploy. Un
 
 ## What this does not prove
 
+- **The sealed secret (`send/send-secret.js`, new in v0.1.2) has not been reviewed for security.** Its tests show that it does what [its design](/docs/contracts/#secret) says, not that the design is safe. Do not use it for a real secret.
 - **Interoperability with the live send.sgraph.ai** is asserted from the published contracts and the in-memory server, not from a run against the production host. [The reality file](/about/reality/) marks it proposed until a round trip is recorded.
 - **The keyring is plaintext at rest** in the browser's storage, and the page that uses it says so. The passkey-unlocked design at [secrets.sgit.ai](https://secrets.sgit.ai) is the stronger home.
 - **A friendly token is guessable offline** by anyone holding the ciphertext: 1,024,000,000 possibilities and a 600,000-round derivation per guess. It is for links that expire.
@@ -974,7 +1046,7 @@ That is the same check `tools/live_check.py` runs at the end of every deploy. Un
 
 > The short, command-shaped guides: make a release, run the tests.
 
-*Source: <https://api.send.sgit.ai/how-to/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/how-to/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -990,22 +1062,22 @@ That is the same check `tools/live_check.py` runs at the end of every deploy. Un
 
 > The checklist, from copying the current release to checking the live host, with the commands.
 
-*Source: <https://api.send.sgit.ai/how-to/make-a-release/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/how-to/make-a-release/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
 # How to make a release
 
 ```
-cp -r releases/v0.1.1 releases/v0.1.1          # 1. a complete copy; change only v0.1.1
-# 2. make the change, and a test under releases/v0.1.1/tests/ that fails without it
-sed -i "s/VERSION = 'v0.1.1'/VERSION = 'v0.1.1'/" releases/v0.1.1/send/send-api.js
-(cd releases/v0.1.1 && node --test 'tests/*.test.mjs')
-python3 tools/release.py cut v0.1.1            # 3. the manifest
-# 4. tools/version.json: version v0.1.1, release v0.1.1, today's date
+cp -r releases/v0.1.1 releases/v0.1.2          # 1. a complete copy; change only v0.1.2
+# 2. make the change, and a test under releases/v0.1.2/tests/ that fails without it
+sed -i "s/VERSION = 'v0.1.1'/VERSION = 'v0.1.2'/" releases/v0.1.2/send/send-api.js
+(cd releases/v0.1.2 && node --test 'tests/*.test.mjs')
+python3 tools/release.py cut v0.1.2            # 3. the manifest
+# 4. tools/version.json: version v0.1.2, release v0.1.2, today's date
 # 5. website/data/versions.json: a new first entry, one sentence that says what changed and why
 python3 tools/build.py && python3 tools/check.py
-git add -A && git commit -m "api v0.1.1 : what changed" && git push
+git add -A && git commit -m "api v0.1.2 : what changed" && git push
 ```
 
 A change that touches only the website, the tests or the tooling bumps `version` and leaves `release` where it is. The deploy tags the version, publishes, and then runs `tools/live_check.py`; a clean push is not a release until that last job is green.
@@ -1019,7 +1091,7 @@ What the gate will refuse: a release directory whose files differ from its manif
 
 > The Node tests against the in-memory server, the browser smoke test in Chromium, and the gate; what each proves.
 
-*Source: <https://api.send.sgit.ai/how-to/run-the-tests/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/how-to/run-the-tests/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -1028,11 +1100,11 @@ What the gate will refuse: a release directory whose files differ from its manif
 ## In Node, against the server in memory
 
 ```
-cd releases/v0.1.1
+cd releases/v0.1.2
 node --test 'tests/*.test.mjs'
 ```
 
-43 tests in about four seconds. `tests/server.mjs` starts on a random port; every test runs the real client against it. `tests/vault.test.mjs` first checks the hash of each of the twelve vendored files against `VENDOR.md`, then loads them into the realm the way a page does, then makes real vaults: create, nested writes after a fresh open, two clients racing a publish, history, a wrong write key refused.
+85 tests in about four seconds. `tests/server.mjs` starts on a random port; every test runs the real client against it. `tests/vault.test.mjs` first checks the hash of each of the twelve vendored files against `VENDOR.md`, then loads them into the realm the way a page does, then makes real vaults: create, nested writes after a fresh open, two clients racing a publish, history, a wrong write key refused. `tests/secret.test.mjs` checks the sealed secret against the reference it was designed with, in both directions, and `tests/compat.test.mjs` opens what v0.1.1 made.
 
 ## In a browser
 
@@ -1040,7 +1112,7 @@ node --test 'tests/*.test.mjs'
 node tests/test_browser.mjs
 ```
 
-Starts the in-memory server and a static server for the release, opens `tests/browser.html` in Chromium with Playwright, and checks that the same modules load as ES modules on a page, encrypt and decrypt, draw a QR code, send and receive a transfer, and create and read back a vault. The pre-installed Chromium is used when Playwright has none of its own.
+Starts the in-memory server and a static server for the release, opens `tests/browser.html` in Chromium with Playwright, and checks that the same modules load as ES modules on a page, encrypt and decrypt, draw a QR code as a string and as an element, seal and open a secret, send and receive a transfer, and create and read back a vault. The pre-installed Chromium is used when Playwright has none of its own.
 
 ## The gate
 
@@ -1057,7 +1129,7 @@ What CI runs on every commit. [The modules](/docs/) lists the error codes the te
 
 > Every release of the reader code, newest first, with its date, size and manifest. A release is never edited after it is published.
 
-*Source: <https://api.send.sgit.ai/releases/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/releases/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -1067,6 +1139,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is 
 
 | Release | Date | Files | Bytes | Manifest | README |
 |---|---|---|---|---|---|
+| **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
 | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
 | **v0.1.0** | 2026-10-20 | 36 | 274,733 | [manifest.json](/v0.1.0/manifest.json) | [README](/v0.1.0/README.md) |
 
@@ -1079,7 +1152,7 @@ The website around the releases has versions of its own, one per change that lan
 
 > Twelve lines to encrypt a file in the browser, upload it as a transfer, and hand over a link and a QR code; and the two lines that open it.
 
-*Source: <https://api.send.sgit.ai/start/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/start/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -1091,7 +1164,7 @@ Three things to have in their places before the first line of code. **The access
 
 ```html
 <script type="module">
-  import * as send from 'https://api.send.sgit.ai/v0.1.1/send/send-api.js'
+  import * as send from 'https://api.send.sgit.ai/v0.1.2/send/send-api.js'
 </script>
 ```
 
@@ -1157,7 +1230,7 @@ A vault is versioned, browsable, updatable, and clonable with `sgit clone <read 
 
 > One line per version, newest first, saying what changed and why. Every change that lands on dev is a version; the deploy tags it.
 
-*Source: <https://api.send.sgit.ai/versions/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/versions/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -1167,5 +1240,6 @@ Every change that lands on `dev` is a version, in `tools/version.json`, tagged b
 
 | Version | Date | Kind | What changed, and why |
 |---|---|---|---|
+| **v0.1.2** | 2026-12-22 | release | **one secret in a link, a QR code or a block of text; not reviewed for security yet.** A whole copy of v0.1.1 with what a page for sharing one secret needs. encryptBytes and decryptBytes take an optional label that is protected and not hidden (additional authenticated data). New module send-secret.js: seal, inspect and open one secret. New functions: friendly.randomWords, link.findSecret, qr.toElement and qr.drawing. link.parseFragment now answers secret for a fragment that starts with s. and is not a vault key; it answered unknown before. Everything v0.1.1 made still opens and nothing it exported has gone. The sealed secret has not been reviewed for security (issue 173 of SovereignWebsite/Issues__Send): do not use it for a real secret. |
 | **v0.1.1** | 2026-10-20 | fix | **the health check asks the route the hosted service serves.** Measured against send.sgraph.ai after the first deploy: /api/health is a 404 there and the health route is /api/info/health, so Settings on send.sgit.ai reported the hosted server as not answering. v0.1.1 is a whole copy of v0.1.0 with health() on /api/info/health, a new version() on /api/info/version, the in-memory server serving the same two routes and answering 404 on /api/health as production does, and a test that holds all of that. The CORS check the same run made is recorded on the server page: the hosted service allows any origin and every header this release sends. |
 | **v0.1.0** | 2026-10-20 | release | **the first release: the modules send.sgit.ai runs, as one independent directory, with its tests and the server in memory.** From the four voice memos of 20 October 2026 (the brief, published in full). The modules: AES-256-GCM crypto with the SGMETA envelope, friendly tokens with the derivations send.sgraph.ai uses, the link grammar, the transfer client with send() and receive(), QR codes as SVG, the vault layer over the vendored library (publish with compare-and-swap, never push()), and the per-device keyring. 43 tests run in Node against the in-memory server; a browser smoke test runs the same modules in Chromium. The website, the gate and the release tooling come with it. |

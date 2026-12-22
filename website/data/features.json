@@ -1,9 +1,9 @@
 {
-  "audited": "2026-10-20, v0.1.1, by reading releases/v0.1.1 and running its tests",
+  "audited": "2026-12-22, v0.1.2: the rows since v0.1.2 by reading the release and running its tests; the older rows as audited on 2026-10-20",
   "sections": [
     { "title": "The release", "features": [
-      { "feature": "A release directory that is a complete, independent copy: nothing in it loads from another version or another host", "status": "shipped", "since": "v0.1.0", "evidence": "`releases/v0.1.1/`; `tools/release.py check` fails on a reference outside the directory only by hash, see the note in corrections" },
-      { "feature": "A manifest with the SHA-256 of every file, recomputed by the gate", "status": "shipped", "since": "v0.1.0", "evidence": "`releases/v0.1.1/manifest.json`, `tools/release.py check`" },
+      { "feature": "A release directory that is a complete, independent copy: nothing in it loads from another version or another host", "status": "shipped", "since": "v0.1.0", "evidence": "`releases/v0.1.2/`; `tools/release.py check` fails on a reference outside the directory only by hash, see the note in corrections" },
+      { "feature": "A manifest with the SHA-256 of every file, recomputed by the gate", "status": "shipped", "since": "v0.1.0", "evidence": "`releases/v0.1.2/manifest.json`, `tools/release.py check`" },
       { "feature": "The live host checked file by file after a deploy", "status": "shipped", "since": "v0.1.0", "evidence": "`tools/live_check.py`, the verify-live job; not yet run, the host has no DNS yet (see needs)" },
       { "feature": "Presigned or multipart uploads for payloads over 4 MB", "status": "proposed", "since": "", "evidence": "`send-transfers.js` refuses with ETOOLARGE; the server route exists on send.sgraph.ai" }
     ]},
@@ -17,6 +17,14 @@
       { "feature": "Friendly tokens from the 320-word list, id and key derived as send.sgraph.ai derives them", "status": "shipped", "since": "v0.1.0", "evidence": "`send/send-friendly.js`, `send/send-words.js`" },
       { "feature": "The link grammar: transfer with key, link only, friendly, vault key, read key; the | truncation", "status": "shipped", "since": "v0.1.0", "evidence": "`send/send-link.js`, `tests/link.test.mjs`" },
       { "feature": "Credential classification by declared prefix first, shape second", "status": "shipped", "since": "v0.1.0", "evidence": "`send/send-link.js` classifyCredential, parseVaultCredential" }
+    ]},
+    { "title": "The sealed secret", "features": [
+      { "feature": "One secret sealed into a link, a QR code or a block of text, with a passphrase or open, and an end date. **Not reviewed for security yet: not for a real secret**", "status": "shipped", "since": "v0.1.2", "evidence": "`send/send-secret.js`, `tests/secret.test.mjs`: the fixed examples open, and this release and the reference make the same bytes" },
+      { "feature": "A security review of the sealed secret", "status": "absent", "since": "", "evidence": "issue 173 of SovereignWebsite/Issues__Send" },
+      { "feature": "An optional label on encryptBytes and decryptBytes, protected as additional authenticated data", "status": "shipped", "since": "v0.1.2", "evidence": "`send/send-crypto.js`, `tests/label.test.mjs`" },
+      { "feature": "Random words for a passphrase, every word equally likely", "status": "shipped", "since": "v0.1.2", "evidence": "`send/send-friendly.js` randomWords, `tests/words.test.mjs` runs all 65,536 values" },
+      { "feature": "A sealed secret recognised in a link and found in a block of text", "status": "shipped", "since": "v0.1.2", "evidence": "`send/send-link.js` parseFragment and findSecret, `tests/secret.test.mjs`" },
+      { "feature": "Sealing for one person's key, and a limit on openings", "status": "absent", "since": "", "evidence": "the format has a place for both; this release refuses them" }
     ]},
     { "title": "Transfers", "features": [
       { "feature": "create, upload, complete, info, download, download-base64, delete", "status": "shipped", "since": "v0.1.0", "evidence": "`send/send-transfers.js`, `tests/transfers.test.mjs` against `tests/server.mjs`" },
@@ -34,6 +42,7 @@
     ]},
     { "title": "QR codes", "features": [
       { "feature": "A link as a QR code, SVG, drawn in the browser, themed with currentColor", "status": "shipped", "since": "v0.1.0", "evidence": "`send/send-qr.js`, `tests/qr.test.mjs`; qrcode-generator 2.0.4 vendored and hashed" },
+      { "feature": "The same drawing as an SVG element or as data, for a page that refuses innerHTML", "status": "shipped", "since": "v0.1.2", "evidence": "`send/send-qr.js` toElement and drawing, `tests/qr-element.test.mjs`, `tests/browser.html`" },
       { "feature": "Scanning a QR code with the device camera", "status": "proposed", "since": "", "evidence": "a phone's camera app opens the link; in-page scanning is not built" }
     ]},
     { "title": "Keyring", "features": [

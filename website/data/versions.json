@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "v0.1.2",
+      "release": "v0.1.2",
+      "date": "2026-12-22",
+      "kind": "release",
+      "title": "one secret in a link, a QR code or a block of text; not reviewed for security yet",
+      "notes": "A whole copy of v0.1.1 with what a page for sharing one secret needs. encryptBytes and decryptBytes take an optional label that is protected and not hidden (additional authenticated data). New module send-secret.js: seal, inspect and open one secret. New functions: friendly.randomWords, link.findSecret, qr.toElement and qr.drawing. link.parseFragment now answers secret for a fragment that starts with s. and is not a vault key; it answered unknown before. Everything v0.1.1 made still opens and nothing it exported has gone. The sealed secret has not been reviewed for security (issue 173 of SovereignWebsite/Issues__Send): do not use it for a real secret."
+    },
+    {
       "version": "v0.1.1",
       "release": "v0.1.1",
       "date": "2026-10-20",

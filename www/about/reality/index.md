@@ -2,20 +2,20 @@
 
 > The code-verified list of what this repository implements, generated from website/data/features.json on every build. If it is not listed here, it does not exist.
 
-*Source: <https://api.send.sgit.ai/about/reality/> · api.send.sgit.ai v0.1.1 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/reality/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
 # Reality: what exists
 
-Generated from `website/data/features.json` on every build; audited 2026-10-20, v0.1.1, by reading releases/v0.1.1 and running its tests against the code. **If it is not listed here, it does not exist.** Status words: *shipped* (code, tests, served), *proposed* (described in a brief, no code), *absent* (asked about, not built, not planned yet).
+Generated from `website/data/features.json` on every build; audited 2026-12-22, v0.1.2: the rows since v0.1.2 by reading the release and running its tests; the older rows as audited on 2026-10-20 against the code. **If it is not listed here, it does not exist.** Status words: *shipped* (code, tests, served), *proposed* (described in a brief, no code), *absent* (asked about, not built, not planned yet).
 
 ## The release
 
 | Feature | Status | Since | Evidence |
 |---|---|---|---|
-| A release directory that is a complete, independent copy: nothing in it loads from another version or another host | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.1/`; `tools/release.py check` fails on a reference outside the directory only by hash, see the note in corrections |
-| A manifest with the SHA-256 of every file, recomputed by the gate | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.1/manifest.json`, `tools/release.py check` |
+| A release directory that is a complete, independent copy: nothing in it loads from another version or another host | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.2/`; `tools/release.py check` fails on a reference outside the directory only by hash, see the note in corrections |
+| A manifest with the SHA-256 of every file, recomputed by the gate | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `releases/v0.1.2/manifest.json`, `tools/release.py check` |
 | The live host checked file by file after a deploy | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `tools/live_check.py`, the verify-live job; not yet run, the host has no DNS yet (see needs) |
 | Presigned or multipart uploads for payloads over 4 MB | <span class="sg-status sg-status-proposed">proposed</span> |  | `send-transfers.js` refuses with ETOOLARGE; the server route exists on send.sgraph.ai |
 
@@ -35,6 +35,17 @@ Generated from `website/data/features.json` on every build; audited 2026-10-20, 
 | Friendly tokens from the 320-word list, id and key derived as send.sgraph.ai derives them | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-friendly.js`, `send/send-words.js` |
 | The link grammar: transfer with key, link only, friendly, vault key, read key; the | truncation | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-link.js`, `tests/link.test.mjs` |
 | Credential classification by declared prefix first, shape second | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-link.js` classifyCredential, parseVaultCredential |
+
+## The sealed secret
+
+| Feature | Status | Since | Evidence |
+|---|---|---|---|
+| One secret sealed into a link, a QR code or a block of text, with a passphrase or open, and an end date. **Not reviewed for security yet: not for a real secret** | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-secret.js`, `tests/secret.test.mjs`: the fixed examples open, and this release and the reference make the same bytes |
+| A security review of the sealed secret | <span class="sg-status sg-status-absent">absent</span> |  | issue 173 of SovereignWebsite/Issues__Send |
+| An optional label on encryptBytes and decryptBytes, protected as additional authenticated data | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-crypto.js`, `tests/label.test.mjs` |
+| Random words for a passphrase, every word equally likely | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-friendly.js` randomWords, `tests/words.test.mjs` runs all 65,536 values |
+| A sealed secret recognised in a link and found in a block of text | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-link.js` parseFragment and findSecret, `tests/secret.test.mjs` |
+| Sealing for one person's key, and a limit on openings | <span class="sg-status sg-status-absent">absent</span> |  | the format has a place for both; this release refuses them |
 
 ## Transfers
 
@@ -61,6 +72,7 @@ Generated from `website/data/features.json` on every build; audited 2026-10-20, 
 | Feature | Status | Since | Evidence |
 |---|---|---|---|
 | A link as a QR code, SVG, drawn in the browser, themed with currentColor | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `send/send-qr.js`, `tests/qr.test.mjs`; qrcode-generator 2.0.4 vendored and hashed |
+| The same drawing as an SVG element or as data, for a page that refuses innerHTML | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.2 | `send/send-qr.js` toElement and drawing, `tests/qr-element.test.mjs`, `tests/browser.html` |
 | Scanning a QR code with the device camera | <span class="sg-status sg-status-proposed">proposed</span> |  | a phone's camera app opens the link; in-page scanning is not built |
 
 ## Keyring
@@ -80,4 +92,4 @@ Generated from `website/data/features.json` on every build; audited 2026-10-20, 
 | Deploy to GitHub Pages on dev, tag, then verify the live host | <span class="sg-status sg-status-shipped">shipped</span> | v0.1.0 | `.github/workflows/deploy-pages.yml`; the first run waits on Pages and DNS (see needs) |
 | A review/ folder with the project as layered graphs | <span class="sg-status sg-status-proposed">proposed</span> |  | `review/intent/` holds the brief as sections; the derived graph and the navigator are not built |
 
-**Counted, not remembered:** 1 absent, 7 proposed, 22 shipped.
+**Counted, not remembered:** 3 absent, 7 proposed, 27 shipped.

@@ -1,0 +1,337 @@
+{
+  "note": "Made once by running release v0.1.1. Every value here is made up. compat.test.mjs checks that this release gives the same.",
+  "madeBy": "v0.1.1",
+  "key": "ArptWxEuy5GzZ0DnaSvd6AB8D-dHBy90PcJRl-kqbpE",
+  "payloads": [
+    {
+      "text": "",
+      "payload": "8RGGrByrJndJ7ADxGfzEwQT2GxT3qY3irvOOfA"
+    },
+    {
+      "text": "hello, vault",
+      "payload": "qUjVMwizX1CDSqmjdbO6O4bWWoT6SPd8yzLs-cu8X94gqYGSuteSVQ"
+    },
+    {
+      "text": "olá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\nolá 🔑\n",
+      "payload": "JKrRNfDWb_dly6yW3z8lQMD-ZoU6-TAXV_cwNhzqsh5DxLkxZ11FPXGZZhYqLovyVFRPgyQ-n8a-1ethE2c8Z-d27I9weWIarB4YZGapM9YI7em6zq-VQ4LNo1-MLzlS2tla2cz79dtoxy59jkFE9Wxo4oTZOELKQ9RjpRSQyTCKce0tBq0xKwoJ8bwaMRJIx1vAlnA2S7oIVyhIWWoviCX7IFFupE4JfaAtr-gE_tAhldn4bwew4YlHPQrfkNUjI5b8Lh-b5tZcAz01XOm3Aycvp03uwR8e4mPGKLXYfgDityLT26OgNGYIExlYkHthwG2HluCa1ACU9QZRjQ6mNgT4FEgxNgV7xkbsfZ6DK_DrMKIUsUYXuUfby-kpVOWgDHOB6r8M8Q7hl6ppxSJnO8YvdzE5AUIz3zF9sgG_dKwadRrI02b4GjeO1ZdrZnYGGKhJeqIXqeKCHlxyEvr2MXRnqdSW932PdHgEM1p03Ibc19wzJyQo8wedGlQ5otJtr7_4CBrp9aFvbAj6LfAyzGslCuFLy5O5BcR3aE9xj1EbR-jBlLSYV5B9HLU"
+    }
+  ],
+  "envelope": {
+    "filename": "notes.md",
+    "text": "the body",
+    "payload": "9DLLK5rXgMeEjDSWil2Xa01INHzgu1yKj72gGoTuUTVtENspzj7iHbaGfLUyGHT4FGCcVetXQz-g60j3jFHr4LzONTrqSw"
+  },
+  "pbkdf2": [
+    {
+      "passphrase": "maple otter",
+      "salt": "c2FsdA",
+      "iterations": 600000,
+      "key": "NjTbTO8rQfigFM_FEFw-yMMej1lgu4d92Kqq1L-at8U"
+    },
+    {
+      "passphrase": "pass",
+      "salt": "salt",
+      "iterations": 1000,
+      "key": "zng0zjrTzlUgepTelZ03r72fjupHnUbL55WaU9GrXss"
+    }
+  ],
+  "tokens": [
+    {
+      "token": "apple-mango-5623",
+      "transferId": "4abd0a491ed3",
+      "key": "5RrU12USo7kBvFH7BM8OJ4qOt-HGsXZbH3NwxIr3sy0",
+      "text": "by token",
+      "payload": "NOCqUj2Tn7ZvpYq2bZ2_wlpvOE7hmISihmNi7DuvikF_cjMi"
+    }
+  ],
+  "fragments": [
+    {
+      "input": "",
+      "parsed": {
+        "kind": "empty"
+      }
+    },
+    {
+      "input": "#",
+      "parsed": {
+        "kind": "empty"
+      }
+    },
+    {
+      "input": "#river-cloud-3847",
+      "parsed": {
+        "kind": "friendly",
+        "token": "river-cloud-3847"
+      }
+    },
+    {
+      "input": "https://send.sgit.ai/open/#abc123def456/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "parsed": {
+        "kind": "transfer",
+        "transferId": "abc123def456",
+        "key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "input": "#abc123def456",
+      "parsed": {
+        "kind": "transfer",
+        "transferId": "abc123def456",
+        "key": null
+      }
+    },
+    {
+      "input": "#abc123def456/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|ignored",
+      "parsed": {
+        "kind": "transfer",
+        "transferId": "abc123def456",
+        "key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    },
+    {
+      "input": "#abc123def456/short",
+      "parsed": {
+        "kind": "unknown",
+        "raw": "abc123def456/short"
+      }
+    },
+    {
+      "input": "#somepass:ab12cd34",
+      "parsed": {
+        "kind": "vault-key",
+        "secret": "somepass",
+        "vaultId": "ab12cd34",
+        "declared": "unknown",
+        "credential": "somepass:ab12cd34"
+      }
+    },
+    {
+      "input": "#s.pass:ab12cd34",
+      "parsed": {
+        "kind": "vault-key",
+        "secret": "s.pass",
+        "vaultId": "ab12cd34",
+        "declared": "unknown",
+        "credential": "s.pass:ab12cd34"
+      }
+    },
+    {
+      "input": "#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:ab12cd34",
+      "parsed": {
+        "kind": "read-key",
+        "secret": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "vaultId": "ab12cd34",
+        "declared": "unknown",
+        "credential": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:ab12cd34"
+      }
+    },
+    {
+      "input": "#sgit_public_read_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:ab12cd34",
+      "parsed": {
+        "kind": "read-key",
+        "secret": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "vaultId": "ab12cd34",
+        "declared": "read-public",
+        "credential": "sgit_public_read_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:ab12cd34"
+      }
+    },
+    {
+      "input": "#???",
+      "parsed": {
+        "kind": "unknown",
+        "raw": "???"
+      }
+    },
+    {
+      "input": "#hello world",
+      "parsed": {
+        "kind": "unknown",
+        "raw": "hello world"
+      }
+    },
+    {
+      "input": "#%zz",
+      "parsed": {
+        "kind": "unknown",
+        "raw": "%zz"
+      }
+    },
+    {
+      "input": "secrets.txt",
+      "parsed": {
+        "kind": "unknown",
+        "raw": "secrets.txt"
+      }
+    },
+    {
+      "input": "#S.abc",
+      "parsed": {
+        "kind": "unknown",
+        "raw": "S.abc"
+      }
+    },
+    {
+      "input": "#1.2",
+      "parsed": {
+        "kind": "unknown",
+        "raw": "1.2"
+      }
+    }
+  ],
+  "qr": [
+    {
+      "text": "https://send.sgit.ai/open/#abc123def456/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "options": {},
+      "svgSha256": "e04ee6f9132bbf95097b178647fcbb49c8ea9e335700c1a83d92ed6187cf831b",
+      "dataUrlSha256": "5976f30cd546bedd58f35f675731c63431b2f1c3141ec3c4dd57cba511ea2678"
+    },
+    {
+      "text": "https://send.sgit.ai/open/#abc123def456/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "options": {
+        "margin": 4,
+        "dark": "#000",
+        "light": "#fff",
+        "size": 300,
+        "title": "a <b> & \"c\"",
+        "ecc": "L"
+      },
+      "svgSha256": "14f4b85478d862bd7af0ed4e0dcb400dcca805792a6bca0a75584882035011cb",
+      "dataUrlSha256": "2226baf7628f0c296a2daba454d1d30691e9462e71de779eb9ffdbcec7a0323b"
+    },
+    {
+      "text": "river-cloud-3847",
+      "options": {},
+      "svgSha256": "b56fa5961c14b680b77c5de1b905dec6f80f11c9e26da518e552e5e2ea1b8a42",
+      "dataUrlSha256": "8b1e2b5b9bb18d1075e7d8356ec29c7dc16f581a3827e756674d38de43aff296"
+    },
+    {
+      "text": "river-cloud-3847",
+      "options": {
+        "margin": 4,
+        "dark": "#000",
+        "light": "#fff",
+        "size": 300,
+        "title": "a <b> & \"c\"",
+        "ecc": "L"
+      },
+      "svgSha256": "fd45ac6e05fd88d6672804c85b0d6d29f5c262aa4d170d83ae449ea315402077",
+      "dataUrlSha256": "00ecdaca27e547a7249561e030796fa32ca7120f4b1a74187a5eea0f3631398d"
+    },
+    {
+      "text": "olá 🔑",
+      "options": {},
+      "svgSha256": "722cbbf1dd3fc126aa0cc91b241a2af4e72904b467b57591667b391d951b17a7",
+      "dataUrlSha256": "bc552aa29bdaab282f2a4059d207ec8c6216523d270685ffbd10b5d935b1169e"
+    },
+    {
+      "text": "olá 🔑",
+      "options": {
+        "margin": 4,
+        "dark": "#000",
+        "light": "#fff",
+        "size": 300,
+        "title": "a <b> & \"c\"",
+        "ecc": "L"
+      },
+      "svgSha256": "07d93b505eab8af3f0e851b22ecb449713e3475aef7fef954dc94394b8335226",
+      "dataUrlSha256": "f40e3ba00cd9e6a861f3a6335ce059b09d73b05b52c837d92b93d701e4e850a6"
+    }
+  ],
+  "wordsSha256": "fe7cac4b4ff5540ecce0a47cbe57b02d734c753466afc123b7a75249a713996e",
+  "exports": {
+    "DIRECT_UPLOAD_LIMIT": "number",
+    "KEYRING_KINDS": "object",
+    "Keyring": "function",
+    "RELEASE": "object",
+    "SendTransfers": "function",
+    "TransferError": "function",
+    "VERSION": "string",
+    "crypto": [
+      "ALGORITHM",
+      "IV_BYTES",
+      "KEY_BITS",
+      "OVERHEAD",
+      "TAG_BYTES",
+      "base64urlToBytes",
+      "bytesToBase64url",
+      "bytesToHex",
+      "decryptBytes",
+      "deriveKeyPbkdf2",
+      "encryptBytes",
+      "exportKey",
+      "generateKey",
+      "importKey",
+      "isKeyString",
+      "randomBytes",
+      "sha256Hex",
+      "toBytes"
+    ],
+    "envelope": [
+      "MAGIC",
+      "hasEnvelope",
+      "unwrap",
+      "wrap"
+    ],
+    "friendly": [
+      "COMBINATIONS",
+      "ITERATIONS",
+      "PATTERN",
+      "SALT",
+      "deriveKey",
+      "deriveTransferId",
+      "isFriendlyToken",
+      "newFriendlyToken"
+    ],
+    "link": [
+      "PREFIXES",
+      "PREFIX_READ_PRIV",
+      "PREFIX_READ_PUBLIC",
+      "PREFIX_VAULT",
+      "RE_TRANSFER_ID",
+      "RE_VAULT_ID",
+      "classifyCredential",
+      "friendlyLink",
+      "parseFragment",
+      "parseVaultCredential",
+      "privateVaultKey",
+      "publicReadKey",
+      "stripPrefix",
+      "transferLink",
+      "vaultLink"
+    ],
+    "qr": [
+      "MAX_BYTES",
+      "fits",
+      "modules",
+      "toDataUrl",
+      "toSvg"
+    ],
+    "vault": [
+      "CLONE_BRANCH_KEY",
+      "LIBRARY_FILES",
+      "LIBRARY_VERSION",
+      "client",
+      "cloneBranch",
+      "createVault",
+      "ensureLoaded",
+      "history",
+      "listAll",
+      "listFolder",
+      "openReadOnly",
+      "openVault",
+      "publish",
+      "randomPassphrase",
+      "readFile",
+      "readKeyOf",
+      "readText",
+      "ready",
+      "writeFile",
+      "writeFiles"
+    ],
+    "words": [
+      "COMBINATIONS",
+      "WORDS",
+      "WORD_COUNT"
+    ]
+  }
+}

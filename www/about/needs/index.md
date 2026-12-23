@@ -2,7 +2,7 @@
 
 > The steps only the project lead can take for this host to be live, in order, with what each unblocks.
 
-*Source: <https://api.send.sgit.ai/about/needs/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/about/needs/> · api.send.sgit.ai v0.1.3 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 

@@ -2,7 +2,7 @@
 
 > The byte layouts and string grammars this release shares with send.sgraph.ai and with sgit, each with where it came from and the test that holds it.
 
-*Source: <https://api.send.sgit.ai/docs/contracts/> · api.send.sgit.ai v0.1.2 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/docs/contracts/> · api.send.sgit.ai v0.1.3 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -48,9 +48,12 @@ The fragment, after `#`, split on the first `/`, truncated at `|`:
 | Fragment | Means |
 |---|---|
 | `<transfer_id>/<key>` | a transfer and its 43-character key |
+| `<transfer_id>/s.<base64url>` | a transfer and its key, locked with a passphrase or to one person, since v0.1.3; [its bytes](#secret) |
 | `<transfer_id>` | link only; the key travels by another channel |
 | `<word-word-1234>` | a friendly token |
 | `<prefix><secret>:<vault_id>` | a vault credential; the prefix declares which |
+| `to.<base64url>` | somebody's public key, since v0.1.3; [its bytes](#person) |
+| `private.<base64url>` | a private key in its short form, since v0.1.3, named so that a page can warn; [its bytes](#person) |
 | `s.<base64url>` | a sealed secret, since v0.1.2; [its bytes](#secret) |
 
 `transfer_id` is `/^[a-z0-9]{8,32}$/i`; `vault_id` is `/^[a-z0-9]{4,24}$/`. Source: send.sgraph.ai's download page and sgit.ai's credentials page. Held by `tests/link.test.mjs`.
@@ -60,18 +63,33 @@ The fragment, after `#`, split on the first `/`, truncated at `|`:
 **Not reviewed for security yet** ([issue 173](https://github.com/SovereignWebsite/Issues__Send)): do not use it for a real secret.
 
 ```
-version and type   1 byte      high 4 bits: version, now 1. Low 4 bits: 1 open, 2 passphrase, 3 one person (not made yet)
+version and type   1 byte      high 4 bits: version, now 1. Low 4 bits: 1 open, 2 passphrase, 3 one person
 end date           3 bytes     quarter hours since 1970, UTC, big-endian. 0 is no end
 most openings      1 byte      0 is no limit; anything else needs a server, and this release refuses it
-key or salt        32 or 16    open: the key itself. Passphrase: a random salt
+key, salt or lock  32, 16, 520 open: the key itself. Passphrase: a random salt. One person: see below
 IV                 12 bytes    random, fresh per encryption
 sealed + tag       rest        AES-256-GCM over: template name length (1 byte), template name, the secret in UTF-8
 checksum           2 bytes     CRC-16/CCITT-FALSE of all before it, big-endian. Finds damage only
 ```
 
-The first 5 bytes are the label. Anyone can read them, and they are the additional authenticated data, so a changed label does not open. The passphrase key is `PBKDF2-HMAC-SHA256(passphrase, salt as base64url text, 600000)`, after extra spaces are taken out and accents get one form (NFC). In every later version the first 4 bits stay the version and the last 2 bytes stay this checksum. Also public: the length of the secret.
+The first 5 bytes are the label. Anyone can read them, and they are the additional authenticated data, so a changed label does not open. The passphrase key is `PBKDF2-HMAC-SHA256(passphrase, salt as base64url text, 600000)`, after extra spaces are taken out and accents get one form (NFC). In every later version the first 4 bits stay the version and the last 2 bytes stay this checksum. The end date is checked against the clock of the device that opens it, and nothing else. Also public: the length of the secret.
 
-Source: issue 177 of [SovereignWebsite/Issues__Send](https://github.com/SovereignWebsite/Issues__Send), with its reference program and two fixed examples. New here, and not a format of send.sgraph.ai. Held by `tests/secret.test.mjs`.
+**For one person** (since v0.1.3) the 520 bytes are the first 8 bytes of SHA-256 of the person's public key as SPKI DER, and a fresh 32 byte key locked to that public key with RSA-OAEP (SHA-256, MGF1 with SHA-256, no label), 512 bytes. Only RSA with 4096 bits and e = 65537 is accepted. The additional authenticated data is then the first 525 bytes: the label, whose key it is, and the locked key. So whose key it needs is public, and nobody can change it. It does not say who sent it.
+
+**The key of a file** travels in the same format: the secret is the 43 characters, and the template name is `key`. **The backup of a private key** too: the secret is PKCS8 PEM, the template name is `private-key`, it opens with a passphrase, and it has no end date.
+
+Source: issue 177 of [SovereignWebsite/Issues__Send](https://github.com/SovereignWebsite/Issues__Send), with its reference program and two fixed examples. New here, and not a format of send.sgraph.ai. Held by `tests/secret.test.mjs` and `tests/person.test.mjs`.
+
+## A person's key {#person}
+
+```
+to.                SPKI DER, 550 bytes: RSA, 4096 bits, e = 65537. Then the checksum, 2 bytes
+private.           version, 1 byte, now 1. The primes p and q, 256 bytes each, big-endian. Then the checksum, 2 bytes
+```
+
+Both are base64url after their mark, and the checksum is the one of the sealed secret: it finds damage only. The private form is **not locked**. It is for keys that are published on purpose, to test and to learn, and small enough for one picture. All the rest of the key follows from the two primes.
+
+The fingerprint is `sha256:` and the first 16 hex characters of SHA-256 of the DER, as in sgit's `PKI__Crypto`. A key made by sgit works here, and a key made here loads there: `tests/person.test.mjs` runs both ways when sgit is installed. The proof is about the keys: a message of `sgit pki encrypt` is another format, and is not read here.
 
 ## Vault credentials {#credentials}
 

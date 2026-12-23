@@ -116,6 +116,7 @@ const got    = await send.secret.open(sealed, { privateKey: mine.privateKey })
 | `readPublicKey(text)` | `{ publicKey, fingerprint }` from a `PUBLIC KEY` block, the bundle that sgit exports, a key file with that bundle in it, our own text, or a link that holds it. A private key is refused |
 | `publicKeyPem(publicKey)`, `publicKeyText(publicKey)` | The public key for other programs, and as `to.` and 736 characters for a link |
 | `fingerprint(publicKey)` | `sha256:` and 16 hex characters, the same as sgit's |
+| `compareText(publicKey)` | The longer one for two people to compare: the first 32 hex characters of the same SHA-256, in groups of four |
 | `privateKeyPem(privateKey)`, `importPrivateKey(text, { extractable = false })` | The private half for sgit or openssl, and back as `{ publicKey, privateKey, fingerprint }`. Never show it, store it or send it as it is |
 | `privateKeyText(privateKey)` | The private half as `private.` and 687 characters, which `importPrivateKey` reads too. It is **not locked**. Only for a key that is published on purpose, to test and to learn |
 | `backupKey({ privateKey, passphrase })`, `restoreKey(text, { passphrase })` | The private half in the format of a sealed secret, about 4,400 characters, and back |

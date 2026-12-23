@@ -18,6 +18,12 @@ before(async () => {
 })
 after(async () => { await s.close() })
 
+test('the hashes that ready() gives the browser are those of the files', () => {
+    const names = [...v.LIBRARY_FILES, 'send-vault-expose.js']
+    assert.deepEqual(Object.keys(v.LIBRARY_HASHES), names)
+    for (const f of names) assert.equal(v.LIBRARY_HASHES[f], 'sha256-' + Buffer.from(sha(f === 'send-vault-expose.js' ? path.join(import.meta.dirname, '../send', f) : path.join(VENDOR, f)), 'hex').toString('base64'), f)
+})
+
 test('ready() finds the library already in the realm', async () => {
     const g = await v.ready()
     assert.equal(typeof g.SGVault.create, 'function')

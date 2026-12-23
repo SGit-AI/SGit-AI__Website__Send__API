@@ -12,7 +12,7 @@ A release is a directory under `/vX.Y.Z/` on this host, served exactly as it is 
 
 | Release | Date | Files | Bytes | Manifest | README |
 |---|---|---|---|---|---|
-| **v0.1.3** | 2026-12-22 | 48 | 384,445 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
+| **v0.1.3** | 2026-12-22 | 48 | 387,666 | [manifest.json](/v0.1.3/manifest.json) | [README](/v0.1.3/README.md) |
 | **v0.1.2** | 2026-12-22 | 45 | 333,860 | [manifest.json](/v0.1.2/manifest.json) | [README](/v0.1.2/README.md) |
 | **v0.1.1** | 2026-10-20 | 36 | 276,069 | [manifest.json](/v0.1.1/manifest.json) | [README](/v0.1.1/README.md) |
 | **v0.1.0** | 2026-10-20 | 36 | 274,733 | [manifest.json](/v0.1.0/manifest.json) | [README](/v0.1.0/README.md) |

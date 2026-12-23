@@ -44,6 +44,16 @@ export async function fingerprint(publicKey) {
     return `sha256:${bytesToHex(await fingerprintBytes(publicKey))}`
 }
 
+/**
+ * What two people read to each other to compare a key: the first 32 hex characters of the same SHA-256, in groups of four.
+ * It starts like the fingerprint. 16 characters are enough to name a key, and few enough that somebody with a lot of
+ * computers could make another key with the same ones; with 32 that is out of reach.
+ */
+export async function compareText(publicKey) {
+    const all = new Uint8Array(await subtle().digest('SHA-256', await spkiBytes(publicKey)))
+    return bytesToHex(all.slice(0, 16)).match(/.{4}/g).join(' ')
+}
+
 // ---------- the public half ----------
 export const publicKeyPem = async publicKey => block('PUBLIC KEY', await spkiBytes(publicKey))
 

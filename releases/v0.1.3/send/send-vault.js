@@ -19,6 +19,22 @@ export const LIBRARY_FILES = Object.freeze([
     'sg-vault/sg-vault-commit.js', 'sg-vault/sg-vault.js', 'sg-vault/sg-vault--file-ops.js',
     'sg-vault/sg-vault--folder-ops.js', 'sg-vault/sg-vault--sync.js', 'sg-vault/sg-vault--history.js', 'sg-vault/sg-vault--branches.js',
 ])
+/** The hash of each file that ready() loads. The browser refuses a file that has another one. A test compares them with the files. */
+export const LIBRARY_HASHES = Object.freeze({
+    'sg-send/sg-send-crypto.js': 'sha256-LErxa7r09D5+sPgpipzYM4Qp+Zx77CDF1/TalsiOOc4=',
+    'sg-send/sg-send.js': 'sha256-m8mOWA9fwa2/ji0nMYHmr6O9mjgT6oob8k3dB+G4tB4=',
+    'sg-vault/sg-vault-crypto.js': 'sha256-+NMTWSBKnjM9J0ROoqN8G7EbvHkNDPTPqV/p+SgtbmY=',
+    'sg-vault/sg-vault-object-store.js': 'sha256-pF160Pnb2RZ3eFwxKKgyLUIJyzWrXYFVUdy/Hs7tnJ4=',
+    'sg-vault/sg-vault-ref-manager.js': 'sha256-W46oes6D1Z6JVFEdmTK9OWgCDFcHA3UZTHQnoIP7cp8=',
+    'sg-vault/sg-vault-commit.js': 'sha256-5obeN1bq7tGFcIprqWGUQpr7MGfxRRCOdYDYdlmN2c4=',
+    'sg-vault/sg-vault.js': 'sha256-AQiIT5uNU55MlFcZAybWStxaksgIgD8NqxS553KzrSY=',
+    'sg-vault/sg-vault--file-ops.js': 'sha256-8RTbiXVGOLXkreHcP11HU6xnKkMjwoboyO0EEnYOaGE=',
+    'sg-vault/sg-vault--folder-ops.js': 'sha256-EP6hN3QixTaK6tBAUAwoE1+vy5GEJ5AadEg+I+GzbX8=',
+    'sg-vault/sg-vault--sync.js': 'sha256-ufUh57cMpm9tEZc3gzf5VN7qTtNGhTXsMGQUnHzx/MY=',
+    'sg-vault/sg-vault--history.js': 'sha256-JlshXichatJej6fIO0fIMHt5kKCj+4glTuIUnSg13S0=',
+    'sg-vault/sg-vault--branches.js': 'sha256-vB7si7wjJqc+wYCe1YjSbz/nURvyS1LkdEDD2QUm89E=',
+    'send-vault-expose.js': 'sha256-yxQ/pnBLz6f4MW22zzDLasWmXMhoue5lvI4fn3XaMw0=',
+})
 export const CLONE_BRANCH_KEY = 'send.sgit.ai.clone-branch'
 
 let loading = null
@@ -35,15 +51,20 @@ export function ready() {
     if (loading) return loading
     if (typeof document === 'undefined') return Promise.reject(Object.assign(new Error('no document: load the twelve library files into the realm before calling ready()'), { code: 'ENOLIB' }))
     loading = (async () => {
-        const urls = [...LIBRARY_FILES.map(f => new URL(`../vendor/sg-vault/${LIBRARY_VERSION}/${f}`, import.meta.url).href),
-                      new URL('./send-vault-expose.js', import.meta.url).href]          // the classes as globalThis properties, see that file
-        for (const f of urls) {
+        const files = [...LIBRARY_FILES.map(f => [f, new URL(`../vendor/sg-vault/${LIBRARY_VERSION}/${f}`, import.meta.url).href]),
+                       ['send-vault-expose.js', new URL('./send-vault-expose.js', import.meta.url).href]]          // the classes as globalThis properties, see that file
+        // A page that asks for Trusted Types has to name this one policy, "send-vault". It lets these addresses through and no other.
+        const known = new Set(files.map(([, url]) => url))
+        const trusted = globalThis.trustedTypes?.createPolicy('send-vault', { createScriptURL: url => { if (known.has(url)) return url; throw new TypeError('not a file of the vault library') } })
+        for (const [name, url] of files) {
             await new Promise((resolve, reject) => {
                 const s = document.createElement('script')
-                s.src = f
+                s.src = trusted ? trusted.createScriptURL(url) : url
+                s.integrity = LIBRARY_HASHES[name]
+                s.crossOrigin = 'anonymous'
                 s.async = false
                 s.onload = resolve
-                s.onerror = () => reject(Object.assign(new Error(`could not load ${f}`), { code: 'ENOLIB' }))
+                s.onerror = () => reject(Object.assign(new Error(`could not load ${url}: it is missing, or it is not the released file`), { code: 'ENOLIB' }))
                 document.head.appendChild(s)
             })
         }

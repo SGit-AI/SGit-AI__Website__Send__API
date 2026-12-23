@@ -26,6 +26,8 @@ test('a key pair: RSA-OAEP, SHA-256, 4096 bits, e = 65537, and the fingerprint i
     const pem = await keys.publicKeyPem(ana.publicKey), der = Buffer.from(pem.replace(/-----[^-]+-----|\s/g, ''), 'base64')
     assert.equal(print, 'sha256:' + createHash('sha256').update(der).digest('hex').slice(0, 16))
     assert.match(print, /^sha256:[0-9a-f]{16}$/)
+    const long = await keys.compareText(ana.publicKey)
+    assert.match(long, /^([0-9a-f]{4} ){7}[0-9a-f]{4}$/); assert.equal(long.replaceAll(' ', ''), createHash('sha256').update(der).digest('hex').slice(0, 32)); assert.ok(long.replaceAll(' ', '').startsWith(print.slice(7)))
 })
 
 test('a secret for one person: round trip, as bytes, link and a block of text', async () => {

@@ -2,7 +2,7 @@
 
 > Every minor release is a complete copy of the code with no overlays and no shared files; majors are where the refactoring happens. The rules, the reasons, and how this differs from the IFD that came before it.
 
-*Source: <https://api.send.sgit.ai/docs/versioning/> · api.send.sgit.ai v0.1.3 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
+*Source: <https://api.send.sgit.ai/docs/versioning/> · api.send.sgit.ai v0.1.4 · this file is generated from the same content as the page, so the two cannot drift. Every page on this site has a `.md` twin; internal links below point at pages, swap `.html` for `.md` to read the twin.*
 
 ---
 
@@ -17,6 +17,17 @@ Every release under `releases/` is a complete, independent copy of the code. `v0
 | **Minor** | v0.1.2, v0.1.3 | Copy the current release whole, make the change, add the test that fails without it, cut the manifest. Quality control on each |
 | **Major** | v0.2.0 | Consolidate: refactor what the minors proved into a clean copy, retire what did not survive, keep the contracts |
 | **Release** | v1.0.0 | The previous major with no code change: version and documentation only |
+
+## Which address to use {#latest}
+
+| You want | Use | What happens at a new release |
+|---|---|---|
+| Always the newest | `https://api.send.sgit.ai/latest/send/send-api.js` | You have it within about ten minutes, with no change on your page |
+| The same code until you decide | `https://api.send.sgit.ai/v0.1.3/send/send-api.js` | Nothing |
+
+Our own sites are moving to the newest, so that we test it where it is used. Each file under `/latest/` is one line that hands on the module of the newest release, so a page never mixes files of two releases. [`/latest/manifest.json`](/latest/manifest.json) names that release, with the SHA-256 of each file.
+
+**The difference that matters:** with a fixed address your page can check every file against hashes that you wrote down. With `/latest/` you trust whoever publishes here, at every load. A signed manifest, so that a page can follow the newest release and still check it, [is being designed](https://github.com/SovereignWebsite/Issues__Send/issues/150).
 
 ## Why no overlays this time
 

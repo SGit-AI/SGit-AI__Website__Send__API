@@ -15,6 +15,17 @@ Every release under `releases/` is a complete, independent copy of the code. `v0
 | **Major** | v0.2.0 | Consolidate: refactor what the minors proved into a clean copy, retire what did not survive, keep the contracts |
 | **Release** | v1.0.0 | The previous major with no code change: version and documentation only |
 
+## Which address to use {#latest}
+
+| You want | Use | What happens at a new release |
+|---|---|---|
+| Always the newest | `https://api.send.sgit.ai/latest/send/send-api.js` | You have it within about ten minutes, with no change on your page |
+| The same code until you decide | `https://api.send.sgit.ai/v0.1.3/send/send-api.js` | Nothing |
+
+Our own sites are moving to the newest, so that we test it where it is used. Each file under `/latest/` is one line that hands on the module of the newest release, so a page never mixes files of two releases. [`/latest/manifest.json`](/latest/manifest.json) names that release, with the SHA-256 of each file.
+
+**The difference that matters:** with a fixed address your page can check every file against hashes that you wrote down. With `/latest/` you trust whoever publishes here, at every load. A signed manifest, so that a page can follow the newest release and still check it, [is being designed](https://github.com/SovereignWebsite/Issues__Send/issues/150).
+
 ## Why no overlays this time
 
 The [IFD methodology](https://github.com/the-cyber-boardroom/SGraph-AI__App__Send/tree/dev/library/guides/development/ifd) that send.sgraph.ai is built with shares code between minor versions: a minor holds only its surgical overrides and links back to the base, so `v0.3.2` is `v0.3.0` plus two patch files loaded after it. That was the right trade when every line was written by hand and a full copy per version was a cost. Two things changed. The code here is small and its scope is deliberately narrow, so a copy is a few hundred kilobytes. And the agents that now write most of it work better with one tree they can read whole than with a base and three layers of overrides to compose in their heads; the override chains in send.sgraph.ai's `index.html` (load order comments eight items long) are the evidence. So the overlay goes, and what stays from IFD is everything else: minors for active development, majors for consolidation, tests co-located with what they test, real data from the first version, zero external dependencies.

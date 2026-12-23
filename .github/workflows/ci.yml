@@ -48,6 +48,7 @@ jobs:
             echo "== $r"
             (cd "$r" && node --test 'tests/*.test.mjs')
           done
+          node tests/test_latest.mjs
       - name: The browser smoke test (Chromium)
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.56.1

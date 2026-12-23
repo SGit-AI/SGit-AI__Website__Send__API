@@ -108,12 +108,31 @@ def check():
     return 0 if ok else 1
 
 
+def latest(out, release):
+    """/latest/: the same module addresses as in a release, each one line that hands on the module of the newest release.
+
+    One line, and not a copy: a browser keeps each file for ten minutes, so with copies it could mix files of two
+    releases just after an update. Here everything behind the first file has the address of one release, which never
+    changes. Whoever wants to check the hashes reads latest/manifest.json, which names the release."""
+    d = out / 'latest'
+    for f in files_of(RELEASES / release):
+        if not re.match(r'^send/[\w-]+\.js$', f): continue
+        text = (RELEASES / release / f).read_text(encoding='utf-8')
+        if not re.search(r'^export\b', text, re.M): continue                    # a plain script that a module loads by itself
+        if re.search(r'^export default\b', text, re.M): sys.exit(f'release.py: {f} has a default export, which latest/ does not hand on')
+        (d / f).parent.mkdir(parents=True, exist_ok=True)
+        (d / f).write_text(f"/* {f}, the newest release: now {release}. To stay on one release, use its own address. */\nexport * from '../../{release}/{f}'\n", encoding='utf-8')
+    manifest = json.loads((RELEASES / release / 'manifest.json').read_text(encoding='utf-8'))
+    (d / 'manifest.json').write_text(json.dumps({'latest': True, 'base': f'/{release}/', **manifest}, indent=2) + '\n', encoding='utf-8')
+
+
 def site(out):
     out = Path(out)
     if out.exists(): shutil.rmtree(out)
     shutil.copytree(ROOT / 'www', out)
     for name in releases():
         shutil.copytree(RELEASES / name, out / name, ignore=shutil.ignore_patterns('__pycache__', '.*'))
+    latest(out, version()['release'])
     (out / 'releases.json').write_text(json.dumps({'current': version()['release'], 'releases': [json.loads((RELEASES / n / 'manifest.json').read_text(encoding='utf-8')) | {'entries': None} for n in releases()]}, indent=2) + '\n', encoding='utf-8')
     for f in ('CNAME', '.nojekyll'):
         if (ROOT / f).exists(): shutil.copy(ROOT / f, out / f)

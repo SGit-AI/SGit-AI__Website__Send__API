@@ -41,5 +41,11 @@ if __name__ == '__main__':
                 print(f'differs: {f}'); bad += 1
         except Exception as err:
             print(f'missing: {f}: {err}'); bad += 1
+    try:
+        now = json.loads(fetch(f'{HOST}/latest/manifest.json'))
+        entry = fetch(f'{HOST}/latest/send/send-api.js').decode()
+        if now.get('release') != release or f'/{release}/send/send-api.js' not in entry: print(f'latest/ does not lead to {release}'); bad += 1
+    except Exception as err:
+        print(f'latest/: {err}'); bad += 1
     print(f'{len(manifest["entries"]) - bad} of {len(manifest["entries"])} files of {release} served as released')
     sys.exit(1 if bad else 0)

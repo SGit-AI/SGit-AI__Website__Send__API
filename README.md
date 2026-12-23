@@ -4,7 +4,7 @@ The client-side API behind [send.sgit.ai](https://send.sgit.ai): the modules a b
 name inside the ciphertext, upload it as a transfer or commit it into a vault, draw the link as a QR code, and keep the
 keys on the device. Published at **api.send.sgit.ai** (this repository's GitHub Pages site) as versioned releases,
 `https://api.send.sgit.ai/<release>/<path>`, that send.sgit.ai and anyone else pin by address. No server, nothing to
-deploy but files. Current version v0.1.3 (release v0.1.3, a whole copy of v0.1.2 with what a page needs to lock something for one person).
+deploy but files. Current version v0.1.4 (release v0.1.3, a whole copy of v0.1.2 with what a page needs to lock something for one person).
 
 - **The release:** [`releases/v0.1.3/`](releases/v0.1.3/README.md), a complete, independent copy of the code: `send/`
   (twelve ES modules), `vendor/` (the vault library v0.2.3 and qrcode-generator 2.0.4, unchanged and hashed), `tests/`

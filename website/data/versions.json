@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "v0.1.4",
+      "release": "v0.1.3",
+      "date": "2026-12-23",
+      "kind": "feature",
+      "title": "/latest/: one address that always has the newest release",
+      "notes": "https://api.send.sgit.ai/latest/send/send-api.js hands on the module of the newest release, which is v0.1.3 today, and so does every other module of send/. Each file there is one line, so a browser never mixes files of two releases just after an update. latest/manifest.json names the release and has the SHA-256 of each of its files. The addresses of the releases have not changed, and no release was edited (issue 150 of SovereignWebsite/Issues__Send)."
+    },
+    {
       "version": "v0.1.3",
       "release": "v0.1.3",
       "date": "2026-12-22",

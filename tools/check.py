@@ -92,6 +92,7 @@ class Gate:
                 if not path: continue
                 target = (WWW / path.lstrip('/')) if path.startswith('/') else (page.parent / path)
                 if re.match(r'^/v\d+\.\d+\.\d+/', path): target = ROOT / 'releases' / path.lstrip('/')     # a release directory, served beside www/
+                if path in ('/latest/manifest.json', '/latest/send/send-api.js'): continue                    # written by release.py site, and tested by tests/test_latest.mjs
                 if path == '/releases.json': continue                                                       # written by release.py site
                 target = target.resolve()
                 if target.is_dir(): target = target / 'index.html'

@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "v0.1.5",
+      "release": "v0.1.5",
+      "date": "2026-12-29",
+      "kind": "release",
+      "title": "larger files, in parts",
+      "notes": "A whole copy of v0.1.3 with a new module, send-transfers.js. A file above the direct limit goes up in parts, straight to the storage, three at a time: each part is tried again when it fails, a lost connection is waited out, and it can be cancelled. The storage never gets the access token. What is stored is the same, byte for byte, so v0.1.3 opens it. Less memory is used for one file, about six times its size at 100 MB; on a phone about 40 MB is the limit that we measured, in Chromium shaped as a phone and not on a real one (issue 18 of SovereignWebsite/Issues__Send)."
+    },
+    {
       "version": "v0.1.4",
       "release": "v0.1.3",
       "date": "2026-12-23",

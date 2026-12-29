@@ -1,0 +1,336 @@
+{
+ "madeBy": "v0.1.2",
+ "note": "Made once by release v0.1.2. Every secret and key here is made up.",
+ "key": "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA",
+ "secrets": [
+  {
+   "sealed": "s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_A_b19X7ILUIh9xBUNHSnkUSFZMKS4iQ",
+   "passphrase": "maple otter lemon ridge cobalt wind",
+   "text": "tulip-ladder-42",
+   "template": "",
+   "inspected": {
+    "version": 1,
+    "opens": "passphrase",
+    "needs": "passphrase",
+    "endsAt": null,
+    "ended": false
+   }
+  },
+  {
+   "sealed": "s.EkUE4AAobAyDS7D5UMyfD5e2n3q9QDrx_gR70Ns8ZswJnCLyiyDyB_9qe-sk6-aUpGuRJzkRV4mEIiPKAj9izDqv11tQMmLR",
+   "passphrase": " café  otter ",
+   "text": "tulip-ladder-42",
+   "template": "gmail",
+   "inspected": {
+    "version": 1,
+    "opens": "passphrase",
+    "needs": "passphrase",
+    "endsAt": "2099-01-01T00:00:00.000Z",
+    "ended": false
+   }
+  },
+  {
+   "sealed": "s.EQAAAAC8KR6giXjw0-6K-rxEvWUaH4jNbUdsyfGsCj5kOGNVe28iqElibzVyFKvUalUdfxWY_xz4xYH4xyhDE4vhUE2w6FixnYMCUbM",
+   "passphrase": null,
+   "text": "olá 🔑",
+   "template": "",
+   "inspected": {
+    "version": 1,
+    "opens": "open",
+    "needs": "nothing",
+    "endsAt": null,
+    "ended": false
+   }
+  },
+  {
+   "sealed": "s.EUUE4ABO5TSc9F26SsGpKdbjylJPEOLXOaSQZm0ufGEuRwVHLCSI6u1q-_4om8PBwUV_fWad06T5_JxCeRKN9NcVu_iriRl3Bw",
+   "passphrase": null,
+   "text": "",
+   "template": "gmail",
+   "inspected": {
+    "version": 1,
+    "opens": "open",
+    "needs": "nothing",
+    "endsAt": "2099-01-01T00:00:00.000Z",
+    "ended": false
+   }
+  }
+ ],
+ "labelled": [
+  {
+   "label": "a label",
+   "text": "under a label",
+   "payload": "XGx02tciVzI_1p_RrZ-CobNw-vbfAZ7uuvZGlrF5Guo3u-bShHQG_C4"
+  },
+  {
+   "label": "s.",
+   "text": "under s.",
+   "payload": "2ogVGTZSPE1yp5mFKzOvgymjsaxjNp-geHLvYdYVnPYRDstF"
+  }
+ ],
+ "fragments": [
+  {
+   "input": "#s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_A_b19X7ILUIh9xBUNHSnkUSFZMKS4iQ",
+   "parsed": {
+    "kind": "secret",
+    "sealed": "s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_A_b19X7ILUIh9xBUNHSnkUSFZMKS4iQ"
+   }
+  },
+  {
+   "input": "#s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8Q",
+   "parsed": {
+    "kind": "secret",
+    "sealed": "s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8Q"
+   }
+  },
+  {
+   "input": "#s.",
+   "parsed": {
+    "kind": "secret",
+    "sealed": "s."
+   }
+  },
+  {
+   "input": "#s.pass:ab12cd34",
+   "parsed": {
+    "kind": "vault-key",
+    "secret": "s.pass",
+    "vaultId": "ab12cd34",
+    "declared": "unknown",
+    "credential": "s.pass:ab12cd34"
+   }
+  },
+  {
+   "input": "#abc123def456/q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA",
+   "parsed": {
+    "kind": "transfer",
+    "transferId": "abc123def456",
+    "key": "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA"
+   }
+  },
+  {
+   "input": "#abc123def456/q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA|x",
+   "parsed": {
+    "kind": "transfer",
+    "transferId": "abc123def456",
+    "key": "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA"
+   }
+  },
+  {
+   "input": "#abc123def456",
+   "parsed": {
+    "kind": "transfer",
+    "transferId": "abc123def456",
+    "key": null
+   }
+  },
+  {
+   "input": "#river-cloud-3847",
+   "parsed": {
+    "kind": "friendly",
+    "token": "river-cloud-3847"
+   }
+  },
+  {
+   "input": "#abc123def456/short",
+   "parsed": {
+    "kind": "unknown",
+    "raw": "abc123def456/short"
+   }
+  },
+  {
+   "input": "#abc123def456/",
+   "parsed": {
+    "kind": "transfer",
+    "transferId": "abc123def456",
+    "key": null
+   }
+  },
+  {
+   "input": "",
+   "parsed": {
+    "kind": "empty"
+   }
+  },
+  {
+   "input": "#???",
+   "parsed": {
+    "kind": "unknown",
+    "raw": "???"
+   }
+  },
+  {
+   "input": "#todo",
+   "parsed": {
+    "kind": "unknown",
+    "raw": "todo"
+   }
+  },
+  {
+   "input": "#to",
+   "parsed": {
+    "kind": "unknown",
+    "raw": "to"
+   }
+  },
+  {
+   "input": "#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:ab12cd34",
+   "parsed": {
+    "kind": "read-key",
+    "secret": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "vaultId": "ab12cd34",
+    "declared": "unknown",
+    "credential": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:ab12cd34"
+   }
+  },
+  {
+   "input": "#to.pass:ab12cd34",
+   "parsed": {
+    "kind": "vault-key",
+    "secret": "to.pass",
+    "vaultId": "ab12cd34",
+    "declared": "unknown",
+    "credential": "to.pass:ab12cd34"
+   }
+  }
+ ],
+ "found": [
+  {
+   "input": "see s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_A_b19X7ILUIh9xBUNHSnkUSFZMKS4iQ thanks",
+   "secret": "s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_A_b19X7ILUIh9xBUNHSnkUSFZMKS4iQ"
+  },
+  {
+   "input": "s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_A_b19X7ILUIh9xBUNHSnkUSFZMKS4iQ\ns.EQAAAAC8KR6giXjw0-6K-rxEvWUaH4jNbUdsyfGsCj5kOGNVe28iqElibzVyFKvUalUdfxWY_xz4xYH4xyhDE4vhUE2w6FixnYMCUbM",
+   "secret": "s.EQAAAAC8KR6giXjw0-6K-rxEvWUaH4jNbUdsyfGsCj5kOGNVe28iqElibzVyFKvUalUdfxWY_xz4xYH4xyhDE4vhUE2w6FixnYMCUbM"
+  },
+  {
+   "input": "nothing here",
+   "secret": null
+  },
+  {
+   "input": "Here: s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_",
+   "secret": "s.EgAAAABwKyc2PYDSJbmXE5N4VTGGjJFWca9n8QpcClS52dUMjxwjMLtxkL_"
+  }
+ ],
+ "exports": {
+  "DIRECT_UPLOAD_LIMIT": "number",
+  "KEYRING_KINDS": "object",
+  "Keyring": "function",
+  "RELEASE": "object",
+  "SendTransfers": "function",
+  "TransferError": "function",
+  "VERSION": "string",
+  "crypto": [
+   "ALGORITHM",
+   "IV_BYTES",
+   "KEY_BITS",
+   "OVERHEAD",
+   "TAG_BYTES",
+   "base64urlToBytes",
+   "bytesToBase64url",
+   "bytesToHex",
+   "decryptBytes",
+   "deriveKeyPbkdf2",
+   "encryptBytes",
+   "exportKey",
+   "generateKey",
+   "importKey",
+   "isKeyString",
+   "randomBytes",
+   "sha256Hex",
+   "toBytes"
+  ],
+  "envelope": [
+   "MAGIC",
+   "hasEnvelope",
+   "unwrap",
+   "wrap"
+  ],
+  "friendly": [
+   "COMBINATIONS",
+   "ITERATIONS",
+   "PATTERN",
+   "SALT",
+   "deriveKey",
+   "deriveTransferId",
+   "isFriendlyToken",
+   "newFriendlyToken",
+   "randomWords"
+  ],
+  "link": [
+   "PREFIXES",
+   "PREFIX_READ_PRIV",
+   "PREFIX_READ_PUBLIC",
+   "PREFIX_VAULT",
+   "RE_TRANSFER_ID",
+   "RE_VAULT_ID",
+   "classifyCredential",
+   "findSecret",
+   "friendlyLink",
+   "parseFragment",
+   "parseVaultCredential",
+   "privateVaultKey",
+   "publicReadKey",
+   "stripPrefix",
+   "transferLink",
+   "vaultLink"
+  ],
+  "qr": [
+   "MAX_BYTES",
+   "drawing",
+   "fits",
+   "modules",
+   "toDataUrl",
+   "toElement",
+   "toSvg"
+  ],
+  "secret": [
+   "CHECK",
+   "FORMAT_VERSION",
+   "ITERATIONS",
+   "IV",
+   "KEY",
+   "LABEL",
+   "MARK",
+   "SALT",
+   "TAG",
+   "TYPES",
+   "checksum",
+   "fromText",
+   "inspect",
+   "open",
+   "seal",
+   "tidy",
+   "toLink",
+   "toText",
+   "wholeLengths"
+  ],
+  "vault": [
+   "CLONE_BRANCH_KEY",
+   "LIBRARY_FILES",
+   "LIBRARY_VERSION",
+   "client",
+   "cloneBranch",
+   "createVault",
+   "ensureLoaded",
+   "history",
+   "listAll",
+   "listFolder",
+   "openReadOnly",
+   "openVault",
+   "publish",
+   "randomPassphrase",
+   "readFile",
+   "readKeyOf",
+   "readText",
+   "ready",
+   "writeFile",
+   "writeFiles"
+  ],
+  "words": [
+   "COMBINATIONS",
+   "WORDS",
+   "WORD_COUNT"
+  ]
+ }
+}
